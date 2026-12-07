@@ -1,0 +1,82 @@
+{
+  "artifacts": [
+    {
+      "artifact": "smto-server-inference",
+      "artifact_sha256": "1f82aacb386d8f611941cf6b2e6a83971a40bd309c12905f73994f6480d17531",
+      "target": "linux-x86_64"
+    },
+    {
+      "artifact": "smto-server-external",
+      "artifact_sha256": "92596a44994abefea9c799fa9f500c6424136096b8ce051620f2516e623bad95",
+      "target": "linux-x86_64"
+    },
+    {
+      "artifact": "smto-gateway",
+      "artifact_sha256": "24f0b643295904c927503960686381f80cadff06039c81e0919cebd2a0d6d3dc",
+      "target": "linux-x86_64"
+    },
+    {
+      "artifact": "smto-inference-portal",
+      "artifact_sha256": "3019f2d94a3fa604fa6cca0b557af439a9d5debe330a33fe4860384e9f19b394",
+      "target": "linux-x86_64"
+    }
+  ],
+  "build_started": "2026-12-07T05:23:02.464451+00:00",
+  "build_version": "dev.1ecb7c0b288c.20261207.20261207T052302464451Z",
+  "builder_image": "sha256:49d4cf653e3050045e6b1f04a60d0a1123d7c892ffcde887c722e2beb013fcad",
+  "native_packages": {
+    "packages": [
+      {
+        "artifact": "smto-gateway_20261207.52302.464451-1_amd64.deb",
+        "artifact_sha256": "4c6a4e9413c29345d3ccf9ba5f018af3ff8c039d96abdc54a6221e402fda68fc",
+        "build_version": "dev.1ecb7c0b288c.20261207.20261207T052302464451Z",
+        "component": "gateway",
+        "download_url": "https://github.com/vinithbraj/smto/releases/download/release.1ecb7c0b288c3ee6f9ca033f8f121d2523772969/smto-gateway_20261207.52302.464451-1_amd64.deb",
+        "native_signing": "not-provided",
+        "online_setup_required": true,
+        "package_format": "deb",
+        "package_id": "smto-gateway",
+        "package_version": "20261207.52302.464451",
+        "size_bytes": 191858548,
+        "source_revision": "1ecb7c0b288c3ee6f9ca033f8f121d2523772969",
+        "target": "linux-x86_64",
+        "variant": "gateway"
+      },
+      {
+        "artifact": "smto-server_20261207.52302.464451-1_amd64.deb",
+        "artifact_sha256": "e6ef155777e1e1db2bf2fd87dac18bafe84d65ee47dc4edd78530b5a22fe2fcc",
+        "build_version": "dev.1ecb7c0b288c.20261207.20261207T052302464451Z",
+        "component": "server",
+        "download_url": "https://github.com/vinithbraj/smto/releases/download/release.1ecb7c0b288c3ee6f9ca033f8f121d2523772969/smto-server_20261207.52302.464451-1_amd64.deb",
+        "native_signing": "not-provided",
+        "online_setup_required": true,
+        "package_format": "deb",
+        "package_id": "smto-server",
+        "package_version": "20261207.52302.464451",
+        "size_bytes": 494918840,
+        "source_revision": "1ecb7c0b288c3ee6f9ca033f8f121d2523772969",
+        "target": "linux-x86_64",
+        "variant": "server-inference"
+      }
+    ],
+    "schema_version": 1,
+    "source_revision": "1ecb7c0b288c3ee6f9ca033f8f121d2523772969",
+    "target": "linux-x86_64",
+    "validation": {
+      "extraction_and_launcher": "skipped",
+      "not_exercised": [
+        "OS-install-upgrade-remove",
+        "boot-login-services",
+        "desktop-permissions",
+        "Gatekeeper"
+      ],
+      "structure": "passed"
+    }
+  },
+  "source_branch": "main",
+  "source_commit": "1ecb7c0b288c3ee6f9ca033f8f121d2523772969",
+  "source_repository": "https://github.com/vinithbraj/openfabric.git",
+  "validation": {
+    "status": "skipped"
+  }
+}
