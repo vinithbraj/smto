@@ -24,7 +24,7 @@
     for (const node of titles.keys()) titleObserver.observe(node, {attributes: true, attributeFilter: ["title"]});
   }
   function titleOwner(target) {
-    if (!(target instanceof Element) || target.closest('[role="tooltip"], [data-native-tooltip]')) return null;
+    if (!(target instanceof Element) || target.closest('[role="tooltip"], [data-native-tooltip], [data-tail-trigger]')) return null;
     for (let node = target; node; node = node.parentElement) {
       // Empty titles intentionally stop a parent's inherited native hint.
       if (node.hasAttribute("title")) return (titles.get(node)?.text ?? node.getAttribute("title"))?.trim() ? node : null;

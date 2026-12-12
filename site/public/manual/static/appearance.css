@@ -141,6 +141,7 @@ html[data-font-enlarged="true"] #status-strip { height: auto; min-height: 44px; 
   html[data-font-enlarged="true"] #compose { display: grid; grid-template-columns: 44px 44px minmax(0, 1fr) 44px 44px; }
   html[data-font-enlarged="true"] #compose .steering-input { grid-column: 1 / -1; grid-row: 1; width: 100%; }
   html[data-font-enlarged="true"] #compose > button { grid-row: 2; }
+  html[data-font-enlarged="true"] #compose > .compose-mode-row { grid-column: 2 / 4; grid-row: 2; align-self: center; padding: 0 4px; }
   html[data-font-enlarged="true"] #thinking-quick-toggle { grid-column: 4; }
   html[data-font-enlarged="true"] #send { grid-column: 5; }
   html[data-font-enlarged="true"] .model-parameter-row { grid-template-columns: minmax(0, 1fr) 36px; }
@@ -203,6 +204,11 @@ html[data-font-enlarged="true"] #status-strip { height: auto; min-height: 44px; 
   user-select: text;
 }
 .product-build-version:empty { display: none; }
+/* The build version stays out of sight until the product title is hovered or focused. Its
+   space is kept so the header does not shift when it appears. */
+.product-build-version { opacity: 0; transition: opacity .15s ease-out; }
+:is(.product-title, .product-identity):is(:hover, :focus-within) .product-build-version { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .product-build-version { transition: none; } }
 
 /* Finish shared by every shell: macOS-style scrollbars, selection and text rendering.
    Chromium/Safari draw an inset rounded thumb without arrow buttons; browsers without

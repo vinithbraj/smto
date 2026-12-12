@@ -13,10 +13,11 @@ The pages are not a hand-made copy. `tools/build_site.py` imports the real websi
 | ![Product manual](screenshots/manual-desktop-light.webp) | ![Install and startup in the manual, dark mode](screenshots/manual-desktop-dark.webp) |
 
 <details>
-<summary>More screenshots: home page sections, FAQ, legal, phone</summary>
+<summary>More screenshots: home page sections (What's new, research), FAQ, legal, phone</summary>
 
 | | |
 | --- | --- |
+| ![What's new section](screenshots/home-new-dark.webp) | ![For research section](screenshots/home-research-light.webp) |
 | ![Examples section](screenshots/home-examples-light.webp) | ![How it works section](screenshots/home-how-it-works-dark.webp) |
 | ![Computers section](screenshots/home-computers-light.webp) | ![Privacy and control section](screenshots/home-control-dark.webp) |
 | ![Get SMTO section](screenshots/home-get-smto-light.webp) | ![FAQ page](screenshots/faq-desktop-light.webp) |
@@ -32,9 +33,9 @@ The pages are not a hand-made copy. `tools/build_site.py` imports the real websi
 
 | URL | Content | Source in openfabric |
 | --- | --- | --- |
-| `/` | Home page: what SMTO is, how it works, product tour with real screenshots, computers, models, built-in skills, privacy, comparison, and step-by-step install for Linux, Debian/Ubuntu and macOS | `src/smto_site/templates/home.html` and `content/*.json` (CMS-editable fields) |
+| `/` | Home page: what SMTO is, what's new, how it works, product tour with real screenshots, computers, models, research with small local models, built-in skills, privacy, comparison, and step-by-step install for Linux, Debian/Ubuntu and macOS | `src/smto_site/templates/home.html` and `content/*.json` (CMS-editable fields) |
 | `/faq/` | Frequently asked questions with in-page search | `content/faq.json` |
-| `/gallery/` | **New on this edition.** 15 product screenshots (desktop and phone, light and dark, with a full-size viewer) and the site's 15 reference diagrams | `site/templates/gallery.html` (this folder); the diagrams come from `src/smto_site/visuals.py` |
+| `/gallery/` | **New on this edition.** 20 product screenshots (desktop and phone, light and dark, with a full-size viewer) and the site's 15 reference diagrams | `site/templates/gallery.html` (this folder); the diagrams come from `src/smto_site/visuals.py` |
 | `/manual/` | The full product manual (2,141 documents, about 37 MB): search, deep links (`#doc=…&heading=…`), diagrams, light and dark | `src/manual` |
 | `/license/`, `/legal/*` | License, EULA, Apache notices, third-party notices, as HTML and `.txt` | `src/smto_legal` |
 | `/releases/`, `/changelog/` | Release index; it is empty until `release_data/releases.json` lists a release | `src/smto_site/release_data` |

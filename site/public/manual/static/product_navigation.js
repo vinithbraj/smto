@@ -7,17 +7,37 @@
   "use strict";
   if (window.SMTOProductNavigation) return;
   const groups = ["Work", "Library", "System", "Preferences", "Help", "Account"];
+  // Menu icon kinds from the shared icon pack (action_icons.js); shells without it show text only.
+  const icons = {chat: "chat", workflows: "workflow", schedules: "schedule", notifications: "bell",
+    knowledge: "book", memories: "bookmark", parameters: "variable", prompts: "prompt", "prompt-recall": "history",
+    "skill-editor": "puzzle", skills: "code", mcp: "server", "system-health": "heart", inference: "chip", runtime: "runtime",
+    console: "shell", settings: "gear", appearance: "palette", manual: "help", directory: "grid",
+    account: "user", users: "users", signout: "logout"};
+  // Icons for each surface's Sections tab, keyed by the link's fragment without its "<surface>-section-"
+  // prefix. Settings picks its own; a section added later gets the generic page icon.
+  const sectionIcons = {
+    "system-health": {overview: "activity", server: "server", resources: "chip", storage: "database", tasks: "sequence",
+      models: "thinking", knowledge: "book", gateways: "globe", accounts: "link", diagnostics: "search"},
+    inference: {overview: "gauge", hosts: "chip", preferences: "sliders", runtimes: "toolbox", models: "thinking",
+      converter: "transfer", caching: "bolt", thinking: "bookmark", jobs: "shell", instances: "play"},
+    appearance: {gallery: "grid", customize: "palette", typography: "edit", background: "screen"},
+    runtime: {engine: "runtime", models: "thinking", inference: "chip", gateways: "globe", scheduling: "schedule",
+      policies: "shield", prompts: "prompt", context: "context", storage: "database", integrations: "workflow",
+      security: "lock"},
+  };
   const destinations = Object.freeze([
     ["chat", "Chat", "/agent-ui", 0], ["workflows", "Workflows", "/workflows", 0],
     ["schedules", "Schedules", "/schedules", 0], ["notifications", "Notifications", "/notifications", 0],
     ["knowledge", "Knowledge", "/knowledge", 1], ["memories", "Memory Editor", "/memory-editor", 1],
     ["parameters", "Parameter Store", "/parameter-editor", 1], ["prompts", "Prompt Editor", "/prompt-editor", 1],
-    ["skill-editor", "Skills", "/skill-editor", 1], ["skills", "Python Skills", "/skills", 1], ["system-health", "System Health", "/system-health", 2],
+    ["prompt-recall", "Prompt Recall", "/prompt-recall", 1],
+    ["skill-editor", "Skills", "/skill-editor", 1], ["skills", "Python Skills", "/skills", 1],
+    ["mcp", "MCP Connections", "/mcp", 1], ["system-health", "System Health", "/system-health", 2],
     ["inference", "Inference", "/inference", 2], ["runtime", "Runtime", "/runtime", 2], ["console", "Console", "/console", 2],
     ["settings", "Settings", "/settings", 3], ["appearance", "Appearance", "/theme", 3],
     ["manual", "Manual", "/manual", 4], ["directory", "Directory", "/directory", 4],
     ["account", "Account", "/account", 5], ["users", "Users", "/user", 5],
-  ].map(([id, label, path, group]) => Object.freeze({id, label, path, group})));
+  ].map(([id, label, path, group]) => Object.freeze({id, label, path, group, icon: icons[id]})));
   let authentication = null, controller;
   const accountRoute = item => ["account", "users"].includes(item.id);
   const node = (tag, text, cls) => { const el = document.createElement(tag); if (text) el.textContent = text; if (cls) el.className = cls; return el; };
@@ -84,18 +104,20 @@
         if (document.querySelector('script[src$="/auth/client.js"]') && authentication?.role !== "admin"
           && ["inference", "console", "skills", "runtime"].includes(item.id)) continue;
         const href = destination(item, config), link = node(href ? "a" : "span", item.label);
-        link.dataset.productDestination = item.id;
+        link.dataset.productDestination = item.id; link.dataset.menuIcon = item.icon;
         if (href) link.href = href;
         else { link.setAttribute("aria-disabled", "true"); link.append(node("small", authentication?.mustChangePassword ? "Change password first" : "Unavailable")); }
         if (item.id === surface) link.setAttribute("aria-current", "page");
         items.append(link);
       }
       if (index === groups.length - 1 && authentication?.signOut) {
-        authentication.signOut.dataset.productDestination = "signout"; items.append(authentication.signOut);
+        authentication.signOut.dataset.productDestination = "signout"; authentication.signOut.dataset.menuIcon = icons.signout;
+        items.append(authentication.signOut);
       }
       setExpanded(section, !collapsed.has(groupKey(index)));
       if (items.children.length) menu.append(section);
     }
+    window.SMTOActionIcons?.decorateMenu(menu);
     if (previous) menu.querySelector(`[data-product-destination="${previous}"], [data-product-group="${previous}"]`)?.focus({preventScroll: true});
   }
 
@@ -108,7 +130,7 @@
   const segmentedControls = [
     ".product-sidebar-tabs", ".workspace-mode-toggle", ".notification-filters", ".capability-states",
     ".stream-mode-switch", ".parameter-value-format", ".theme-mode", ".mission-setting-segmented",
-    ".capability-segments",
+    ".capability-segments", ".split-tabs",
   ].join(", ");
   const isSegment = item => item.matches("button, label") && !item.hidden;
   const isSelected = item => item.getAttribute("aria-selected") === "true" || item.getAttribute("aria-pressed") === "true"
@@ -204,13 +226,36 @@
     }).observe(document.body, {childList: true, subtree: true});
   }
 
+  /**
+   * Give each section link in a surface's contextual list a leading menu icon. Pages build and
+   * rebuild these lists after load, so new links are marked as they arrive; a marked link is not
+   * redone, which also leaves the observer nothing to repeat after its own insertions. Links marked
+   * before the icon pack loads are drawn by the pack itself when it arrives.
+   */
+  function decorateSections(root, surface) {
+    const kinds = sectionIcons[surface];
+    if (!kinds) return;
+    let frame = 0;
+    const apply = () => {
+      frame = 0;
+      for (const link of root.querySelectorAll("nav .navigation-group-items > a[href^='#'], nav > a[href^='#']")) {
+        if (link.dataset.menuIcon) continue;
+        link.dataset.menuIcon = kinds[link.hash.slice(1).replace(/^.*-section-/, "")] || "file";
+        window.SMTOActionIcons?.decorateMenuItem(link);
+      }
+    };
+    if (typeof MutationObserver === "function")
+      new MutationObserver(() => { if (!frame) frame = requestAnimationFrame(apply); }).observe(root, {childList: true, subtree: true});
+    apply();
+  }
+
   /** Switch existing contextual DOM and canonical app destinations in one sidebar. */
   function compose(host, contextual, {surface, label = "Sections", config = context()} = {}) {
     const tabs = node("div", null, "product-sidebar-tabs"); tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "Sidebar view");
     const app = node("nav", null, "product-navigation-menu"); app.id = "product-navigation-menu"; app.setAttribute("aria-label", "App navigation");
     app.dataset.uiFindIgnore = "";
     const content = node("div", null, "product-sidebar-context"); content.dataset.productContext = "";
-    if (contextual) content.append(contextual);
+    if (contextual) { content.append(contextual); decorateSections(content, surface); }
     const controls = new Map();
     const saved = window.SMTOUiSession?.get("product_sidebar_views", {}) || {};
     let current = contextual ? saved[preferenceKey(surface)] || "context" : "app";
@@ -245,6 +290,8 @@
     if (!trigger) return;
     trigger.setAttribute("aria-label", "Navigation"); trigger.title = "Navigation";
     trigger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>';
+    // Lead the header, beside the sidebar it opens, instead of trailing the page controls.
+    header.prepend(trigger);
     const contextual = document.querySelector({settings:"#settings-section-nav", "system-health":"#health-section-nav", appearance:"#theme-navigation", runtime:"#runtime-nav", inference:"#inference-nav", manual:"#manual-nav"}[surface] || "[data-product-context-source]");
     const oldHost = contextual?.parentElement;
     if (oldHost && surface !== "manual") oldHost.hidden = true;

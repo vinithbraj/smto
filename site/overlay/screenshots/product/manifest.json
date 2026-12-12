@@ -73,6 +73,30 @@
     "scene": "activity"
   },
   {
+    "file": "split-light.webp",
+    "title": "Split view",
+    "caption": "The same task in split view. The answer stays on the left; the model's steps and the commands that ran, with their output, sit in their own resizable panes on the right.",
+    "alt": "SMTO in split view. A Prose pane shows the disk-space answer with a table of the largest items; a Thinking pane lists two steps, df -h / and du -sh ./* | sort -rh | head -n 8; an Execution pane shows the du command with its output.",
+    "theme": "light",
+    "viewport": "desktop",
+    "order": 35,
+    "width": 2880,
+    "height": 1800,
+    "scene": "split"
+  },
+  {
+    "file": "split-dark.webp",
+    "title": "Split view",
+    "caption": "The same task in split view. The answer stays on the left; the model's steps and the commands that ran, with their output, sit in their own resizable panes on the right.",
+    "alt": "SMTO in split view. A Prose pane shows the disk-space answer with a table of the largest items; a Thinking pane lists two steps, df -h / and du -sh ./* | sort -rh | head -n 8; an Execution pane shows the du command with its output.",
+    "theme": "dark",
+    "viewport": "desktop",
+    "order": 36,
+    "width": 2880,
+    "height": 1800,
+    "scene": "split"
+  },
+  {
     "file": "approval-light.webp",
     "title": "Approve before files change",
     "caption": "A follow-up request that moves files. The task pauses on an approval card showing the exact command, with a choice of how widely the decision applies.",
@@ -107,6 +131,30 @@
     "width": 2880,
     "height": 1800,
     "scene": "conversation"
+  },
+  {
+    "file": "research-light.webp",
+    "title": "Analyse your own data",
+    "caption": "A research request on a sample data file. The model checks the file, runs the analysis with Python on the selected computer after approval and reports the numbers that came back, with the limits of what it did.",
+    "alt": "SMTO conversation with the request 'Summarise reaction times by condition in stroop-pilot.csv: n, mean and SD, correct trials only'. Progress notes say the model looked at the file and computed statistics with pandas; the answer has a table of n, mean and SD of reaction time for the congruent, neutral and incongruent conditions and notes that incongruent trials were 78.3 ms slower.",
+    "theme": "light",
+    "viewport": "desktop",
+    "order": 56,
+    "width": 2880,
+    "height": 1800,
+    "scene": "research"
+  },
+  {
+    "file": "research-dark.webp",
+    "title": "Analyse your own data",
+    "caption": "A research request on a sample data file. The model checks the file, runs the analysis with Python on the selected computer after approval and reports the numbers that came back, with the limits of what it did.",
+    "alt": "SMTO conversation with the request 'Summarise reaction times by condition in stroop-pilot.csv: n, mean and SD, correct trials only'. Progress notes say the model looked at the file and computed statistics with pandas; the answer has a table of n, mean and SD of reaction time for the congruent, neutral and incongruent conditions and notes that incongruent trials were 78.3 ms slower.",
+    "theme": "dark",
+    "viewport": "desktop",
+    "order": 57,
+    "width": 2880,
+    "height": 1800,
+    "scene": "research"
   },
   {
     "file": "ask-user-light.webp",
@@ -191,6 +239,78 @@
     "width": 2880,
     "height": 1800,
     "scene": "settings"
+  },
+  {
+    "file": "safeguards-light.webp",
+    "title": "Safeguards for risky commands",
+    "caption": "Settings → Security. Commands that could stop a machine, permanently delete data or interrupt a service fall into three tiers; each tier can run, ask for approval or be blocked, and Gateways enforce the same choice.",
+    "alt": "SMTO Settings, Security section. An 'Unsafe actions' control set to Ask, followed by the tiers Critical (set to Block), Destructive and Disruptive; the Destructive tier is open and shows its explanation and policy choices.",
+    "theme": "light",
+    "viewport": "desktop",
+    "order": 84,
+    "width": 2880,
+    "height": 1800,
+    "scene": "safeguards"
+  },
+  {
+    "file": "safeguards-dark.webp",
+    "title": "Safeguards for risky commands",
+    "caption": "Settings → Security. Commands that could stop a machine, permanently delete data or interrupt a service fall into three tiers; each tier can run, ask for approval or be blocked, and Gateways enforce the same choice.",
+    "alt": "SMTO Settings, Security section. An 'Unsafe actions' control set to Ask, followed by the tiers Critical (set to Block), Destructive and Disruptive; the Destructive tier is open and shows its explanation and policy choices.",
+    "theme": "dark",
+    "viewport": "desktop",
+    "order": 85,
+    "width": 2880,
+    "height": 1800,
+    "scene": "safeguards"
+  },
+  {
+    "file": "mcp-light.webp",
+    "title": "MCP connections",
+    "caption": "MCP Connections lists Model Context Protocol servers for apps such as Notion, Linear, Slack and GitHub, plus local servers for documents. A task uses a connection only when you add it with @use_mcp.",
+    "alt": "SMTO MCP Connections page: a 'Your Connections' list and an 'Add a Connection' catalog with cards for Slack, Notion, Linear, Atlassian and Asana under Workspace apps, and Excel, Word and MarkItDown under Home and desktop.",
+    "theme": "light",
+    "viewport": "desktop",
+    "order": 86,
+    "width": 2880,
+    "height": 1800,
+    "scene": "mcp"
+  },
+  {
+    "file": "mcp-dark.webp",
+    "title": "MCP connections",
+    "caption": "MCP Connections lists Model Context Protocol servers for apps such as Notion, Linear, Slack and GitHub, plus local servers for documents. A task uses a connection only when you add it with @use_mcp.",
+    "alt": "SMTO MCP Connections page: a 'Your Connections' list and an 'Add a Connection' catalog with cards for Slack, Notion, Linear, Atlassian and Asana under Workspace apps, and Excel, Word and MarkItDown under Home and desktop.",
+    "theme": "dark",
+    "viewport": "desktop",
+    "order": 87,
+    "width": 2880,
+    "height": 1800,
+    "scene": "mcp"
+  },
+  {
+    "file": "routing-light.webp",
+    "title": "Several computers in one task",
+    "caption": "Adding a second Gateway to a task opens a table of capabilities. Here Python moves to gpu-server while everything else stays on the default; the runtime routes each call to its computer.",
+    "alt": "SMTO dialog 'Choose where each capability runs' with columns for two Gateways, localhost (the default) and gpu-server, plus All. Shell and Email / SMTP run on localhost; Python is set to run on gpu-server.",
+    "theme": "light",
+    "viewport": "desktop",
+    "order": 88,
+    "width": 2880,
+    "height": 1800,
+    "scene": "routing"
+  },
+  {
+    "file": "routing-dark.webp",
+    "title": "Several computers in one task",
+    "caption": "Adding a second Gateway to a task opens a table of capabilities. Here Python moves to gpu-server while everything else stays on the default; the runtime routes each call to its computer.",
+    "alt": "SMTO dialog 'Choose where each capability runs' with columns for two Gateways, localhost (the default) and gpu-server, plus All. Shell and Email / SMTP run on localhost; Python is set to run on gpu-server.",
+    "theme": "dark",
+    "viewport": "desktop",
+    "order": 89,
+    "width": 2880,
+    "height": 1800,
+    "scene": "routing"
   },
   {
     "file": "workflows-light.webp",

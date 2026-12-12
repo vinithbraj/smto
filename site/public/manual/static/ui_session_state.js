@@ -1,4 +1,7 @@
-/* Tiny tab-local preferences only. Drafts, credentials and run authority live elsewhere. */
+/*
+ * UI preferences kept in this browser (localStorage): every tab and window shares them and they
+ * outlive the tab. Drafts, credentials and run authority live elsewhere.
+ */
 (() => {
   "use strict";
   if (window.SMTOUiSession) return;
@@ -50,36 +53,56 @@
     editor_scope: text(160),
   });
   let state = {schema_version: 1};
+  /** Write the current preferences; a failure keeps this page's in-memory choices. */
   function persist() {
-    try { sessionStorage.setItem(KEY, JSON.stringify(state)); }
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
     catch (_) { /* Keep the current page's in-memory preferences without repeated notices. */ }
   }
-  function restore() {
-    let raw;
-    try { raw = sessionStorage.getItem(KEY); }
-    catch (_) { return; /* Unavailable storage must preserve in-memory choices. */ }
-    state = {schema_version: 1};
+  /** Keep only recognized, valid fields of a saved preference object. */
+  function validated(raw) {
+    const value = {schema_version: 1};
     try {
       const saved = raw && raw.length <= 16384 ? JSON.parse(raw) : null;
       if (saved?.schema_version === 1 && !Array.isArray(saved)) {
         for (const [key, validate] of Object.entries(validators)) {
-          const value = validate(saved[key]);
-          if (value !== undefined) state[key] = value;
+          const field = validate(saved[key]);
+          if (field !== undefined) value[key] = field;
         }
       }
     } catch (_) { /* Invalid JSON is replaced with an empty preference object. */ }
-    if (raw) persist(); // Drop malformed/unknown fields; never echo arbitrary storage.
+    return value;
   }
+  /** Read the saved preferences; unavailable storage preserves in-memory choices. */
+  function restore() {
+    let raw;
+    try { raw = localStorage.getItem(KEY); }
+    catch (_) { return false; }
+    state = validated(raw);
+    if (raw && raw !== JSON.stringify(state)) persist(); // Drop malformed/unknown fields; never echo arbitrary storage.
+    return true;
+  }
+  // These preferences used to live in each tab's sessionStorage: carry this tab's over once.
+  try {
+    const legacy = sessionStorage.getItem(KEY);
+    if (legacy !== null) {
+      if (localStorage.getItem(KEY) === null) localStorage.setItem(KEY, JSON.stringify(validated(legacy)));
+      sessionStorage.removeItem(KEY);
+    }
+  } catch (_) { /* Storage may be unavailable; defaults apply. */ }
   restore();
-  // Retire browser-wide overrides. New tabs start from current durable defaults.
+  // Retire browser-wide overrides of older releases. Current defaults and these preferences apply.
   for (const key of ["theme", "modelSelection", "behaviorEffort", "conversations.width", "conversations.docked", "settings"]) {
     try { localStorage.removeItem(`smto.agentUi.${key}`); } catch (_) {}
   }
   window.addEventListener("pageshow", event => { if (event.persisted) restore(); });
+  // Another tab saved a choice: later reads here see it (pages apply preferences when they open).
+  window.addEventListener("storage", event => { if (event.key === KEY || event.key === null) restore(); });
   window.SMTOUiSession = Object.freeze({
     get: (key, fallback) => Object.hasOwn(validators, key) ? state[key] ?? fallback : fallback,
     set(key, value) {
       if (!Object.hasOwn(validators, key)) return;
+      // Start from what is saved now, so a choice made in another tab is not overwritten.
+      restore();
       const safe = validators[key](value);
       if (safe === undefined) delete state[key];
       else state[key] = safe;

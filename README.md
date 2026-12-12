@@ -4,10 +4,12 @@
 
 🌐 **Website:** https://vinithbraj.github.io/smto/ &nbsp;·&nbsp; 📘 **Manual:** https://vinithbraj.github.io/smto/manual/ &nbsp;·&nbsp; ⬇️ **Downloads:** [latest GitHub Release](https://github.com/vinithbraj/smto/releases/latest)
 
+![SMTO answering “Find what's using disk space in ~/Downloads and summarise it”: the model's progress notes, then an answer with a table of the five largest items. The composer shows the task runs on the localhost Gateway.](site/overlay/screenshots/product/answer-light.webp)
+
 This repository is the release home of [OpenFabric](https://github.com/vinithbraj/openfabric) (also called **smTO** — *Simple Model Task Orchestrator*). The pre-built binaries are published as **[GitHub Releases](https://github.com/vinithbraj/smto/releases)**: instead of installing Python, building from source and configuring a virtual environment, you download one executable per component and run it. The repository itself holds the website ([`site/`](site/README.md)) and this guide.
 
 - 🐧 **Linux x86_64** — four self-contained executables (two Server variants, the Gateway and the Inference Portal) plus `.deb` packages for Debian/Ubuntu. See [The Linux binaries](#-linux-binaries-explained).
-- 🍎 **macOS x86_64** — the Server and the Gateway as zipped `.app` bundles.
+- 🍎 **macOS x86_64** — the Server and the Gateway as zipped `.app` bundles. The newest are in the [19 November 2026 release](https://github.com/vinithbraj/smto/releases/tag/release.1ce43f7d0f3bba954b759dd67c3709b19ce9dbe2); later releases are Linux-only so far.
 - ✅ Every release attaches `SHA256SUMS` files, machine-readable build records and a build-details archive (software bill of materials, licenses and notices), so you can verify exactly what you downloaded.
 
 > ⚠️ **Status:** product version **0.10.0**, **`dev`** channel, **unsigned** (macOS builds are not notarized), and artifact validation was **skipped** for the current build. These are the latest builds — good for trying SMTO, development and evaluation. Read [Status & caveats](#-status--caveats) before relying on them in production.
@@ -16,20 +18,22 @@ This repository is the release home of [OpenFabric](https://github.com/vinithbra
 
 ## 📦 Latest release
 
-**[SMTO `1ce43f7d0f3b`](https://github.com/vinithbraj/smto/releases/latest)** — published 2026-11-19, built from openfabric commit [`1ce43f7`](https://github.com/vinithbraj/openfabric/commit/1ce43f7d0f3bba954b759dd67c3709b19ce9dbe2) (build `dev.1ce43f7d0f3b.20261119…`). Releases are named after the source commit they were built from.
+**[SMTO `d09843de4deb`](https://github.com/vinithbraj/smto/releases/latest)** — published 2026-12-08, built from openfabric commit [`d09843d`](https://github.com/vinithbraj/openfabric/commit/d09843de4deb9b260710a327bf68ca781b0b86ae) (build `dev.d09843de4deb.20261208…`). Releases are named after the source commit they were built from.
+
+This release is **Linux-only**. The newest macOS apps are in [SMTO `1ce43f7d0f3b`](https://github.com/vinithbraj/smto/releases/tag/release.1ce43f7d0f3bba954b759dd67c3709b19ce9dbe2) (2026-11-19), which predates most of [What's new](#-whats-new).
 
 | Platform | Asset | What it is | Size |
 | --- | --- | --- | --- |
-| Linux x86_64 | `smto-server-inference` | The Server **with** local inference management (vLLM / llama.cpp) | 147.9 MiB |
-| Linux x86_64 | `smto-server-external` | The Server **without** local inference, for an external model provider | 143.7 MiB |
-| Linux x86_64 | `smto-gateway` | The Gateway (the "hands" that run tools) | 143.7 MiB |
-| Linux x86_64 | `smto-inference-portal` | The Inference Portal service that supervises local model servers | 72.8 MiB |
-| Debian/Ubuntu | `smto-server_<version>_amd64.deb` | Package of the Server (inference variant) | 144.8 MiB |
-| Debian/Ubuntu | `smto-gateway_<version>_amd64.deb` | Package of the Gateway | 140.6 MiB |
-| macOS x86_64 | `SMTO-server-macos-x86_64.zip` | `SMTO-server.app` | 100.2 MiB |
-| macOS x86_64 | `SMTO-gateway-macos-x86_64.zip` | `SMTO-gateway.app` | 100.2 MiB |
+| Linux x86_64 | `smto-server-inference` | The Server **with** local inference management (vLLM / llama.cpp) | 478.2 MiB |
+| Linux x86_64 | `smto-server-external` | The Server **without** local inference, for an external model provider | 186.4 MiB |
+| Linux x86_64 | `smto-gateway` | The Gateway (the "hands" that run tools) | 186.4 MiB |
+| Linux x86_64 | `smto-inference-portal` | The Inference Portal service that supervises local model servers | 360.6 MiB |
+| Debian/Ubuntu | `smto-server_<version>_amd64.deb` | Package of the Server (inference variant) | 472.3 MiB |
+| Debian/Ubuntu | `smto-gateway_<version>_amd64.deb` | Package of the Gateway | 183.2 MiB |
+| macOS x86_64 | `SMTO-server-macos-x86_64.zip` | `SMTO-server.app`, in the [19 November release](https://github.com/vinithbraj/smto/releases/tag/release.1ce43f7d0f3bba954b759dd67c3709b19ce9dbe2) | 100.2 MiB |
+| macOS x86_64 | `SMTO-gateway-macos-x86_64.zip` | `SMTO-gateway.app`, in the [19 November release](https://github.com/vinithbraj/smto/releases/tag/release.1ce43f7d0f3bba954b759dd67c3709b19ce9dbe2) | 100.2 MiB |
 
-Supporting files attached to each release:
+Supporting files attached to each release (the macOS files only to releases with macOS apps):
 
 | File | Purpose |
 | --- | --- |
@@ -38,6 +42,67 @@ Supporting files attached to each release:
 | `linux-build-details.tar.gz`, `macos-x86_64-build-details.tar.gz` | Build inventory per component: SBOM (CycloneDX, CSV, JSON), `LICENSES/`, notices and compilation reports |
 | `native-packages-linux-x86_64.json` | Record of the `.deb` packages: versions, SHA-256, package checks |
 | `server-update-*.json`, `gateway-update-*.json` | Update descriptors that installed copies use for [in-app updates](#upgrading) |
+
+---
+
+## ✨ What's new
+
+A lot has landed since mid-November. Some of it is in the [latest download](#-latest-release); the rest is in the [source code](https://github.com/vinithbraj/openfabric) now and arrives with the next release.
+
+| | |
+| --- | --- |
+| ![Split view: the answer in a Prose pane, the model's steps in a Thinking pane, and each command with its input and output in an Execution pane](site/overlay/screenshots/product/split-light.webp) | ![The dialog “Choose where each capability runs” for a task with two Gateways: Shell and Email stay on localhost, Python runs on gpu-server](site/overlay/screenshots/product/routing-light.webp) |
+| **Split view** — the answer, the model's steps and every command's output side by side. | **Several computers, one task** — choose which Gateway runs each capability. *(next release)* |
+| ![Settings, Security: unsafe actions set to Ask, the Critical tier set to Block, and the Destructive tier open](site/overlay/screenshots/product/safeguards-light.webp) | ![The MCP Connections page in dark mode, with services such as Slack, Notion, Linear, Atlassian and Asana](site/overlay/screenshots/product/mcp-dark.webp) |
+| **Safeguard tiers** — run, ask or block risky commands, per tier. *(next release)* | **MCP connections** — tools from Model Context Protocol servers. *(next release)* |
+
+**In the latest release** (`d09843de4deb`, 8 December 2026, Linux):
+
+- **Offline skill library** — nearly 2,000 instruction playbooks for databases, cloud command lines, Slurm, Kubernetes, documents and more ship with SMTO and work offline. The agent loads only the ones a job needs, and asks before using an “Ask first” skill.
+- **Code workspace** — edit and check project code in a browser editor with diagnostics, large-file paging and a read-only Source Control Graph. Each Code task gets its own card and inbox.
+- **Model tools on the Inference page** — convert a Hugging Face checkpoint to GGUF (Auto, BF16, F16 or F32), quantize it to Q8_0, Q5_K_M or Q4_K_M, and let auto-fit place NVIDIA DFlash draft models for speculative decoding.
+- **Split view** — Prose, Thinking and Execution panes you can resize, move or hide. Stop a long thought with **Stop thinking**, steer a running step with an interrupt, or stop every active run at once.
+- **Prompt library** — save prompts per workspace and find them by meaning, not only by keyword.
+- **A record you can keep** — export a conversation as an archive, and set a fixed **seed** where your model server supports one (identical output across different hardware isn't guaranteed).
+- **Faster recovery** after a restart, and a **guided uninstaller**.
+
+**In the source now, arriving with the next release:**
+
+- **MCP connections** — connect Model Context Protocol servers: hosted apps you sign in to, local servers started with `npx`, `uvx` or Docker, or servers set up on a Gateway's computer. A task uses one only when you add it with `@use_mcp`.
+- **Several computers, one task** — add a second Gateway to a task and choose which computer runs each capability, such as Python on a GPU server and everything else on your workstation. The runtime routes each call.
+- **Safeguard tiers** — commands that could stop a machine, permanently delete data or interrupt a service fall into Critical, Destructive and Disruptive tiers. Set each tier to Run blindly, Ask or Block; Gateways enforce the same choice.
+- **Task tabs** — give each task its own tab.
+- **Approved drafts** — edit and approve what the model drafts; later steps use exactly what you approved, and near-copies come back to you for review.
+- **Metal on Apple Silicon** — managed llama.cpp builds for Apple Silicon Macs, with the next macOS download.
+
+See the [website](https://vinithbraj.github.io/smto/#new) and the [gallery](https://vinithbraj.github.io/smto/gallery/) for more screenshots.
+
+---
+
+## 🎓 For academic research with small local models
+
+Many labs can't send participant data or unpublished results to a hosted AI service, or spend a grant on per-token fees. SMTO lets an open model small enough for a lab workstation carry out multi-step work (data analysis, document extraction, cluster jobs) on machines your group controls, and it keeps a record of every step for your notes and methods.
+
+![An SMTO conversation: “Summarise reaction times by condition in stroop-pilot.csv: n, mean and SD, correct trials only.” The model checks the file, computes statistics with pandas after an approval, and answers with a table for the congruent, neutral and incongruent conditions, noting that no significance test was run.](site/overlay/screenshots/product/research-light.webp)
+
+*Captured from SMTO with a sample data file and scripted model replies.*
+
+| | |
+| --- | --- |
+| **Data stays on your hardware** | Run the model, the Server and the tools on machines your group controls, so participant data, unpublished results and licensed datasets don't have to go to an AI service. Your data-use agreements and approvals still apply. |
+| **Small models, real tasks** | Focused context, the right tools for each step, saved progress and bundled playbooks help smaller open models finish multi-step work. Results still depend on the model, so test it on tasks like yours. |
+| **A record for your methods** | Each task keeps the commands it ran, their output, the computer they ran on and your approvals. Export a conversation as an archive, and set a fixed seed where your model server supports one. |
+| **Compare models on equal terms** | Swap models and quantizations behind the same tools, skills and task structure. Convert and quantize checkpoints on the Inference page, then run the same request again. |
+| **Work where the data lives** | Put a Gateway on an analysis server or a lab workstation. Python, PDF and document tools handle the analysis, and bundled skills cover Slurm, databases and cloud command lines. |
+| **No per-token bills** | A local model has no usage fees, so you can rerun an analysis, a batch of documents or a model comparison as often as the work needs, or schedule it overnight. |
+
+Try asking:
+
+- “Summarise reaction times by condition in stroop-pilot.csv: n, mean and SD, correct trials only.”
+- “Read the PDFs in papers/ and put each study's sample size, population and primary outcome into a spreadsheet.”
+- “Submit preprocess.sbatch with Slurm, watch the job and tell me when it finishes or fails.”
+
+> **Licensing:** the license covers personal, noncommercial use. Using SMTO for a university, hospital, lab or other institution is organizational use and needs a separate written license; see the [License](https://vinithbraj.github.io/smto/license/). Personal learning and experimentation fall under the personal-use terms.
 
 ---
 
@@ -141,8 +206,8 @@ Runs on the machine that actually **executes tools** — shell, files, Python, b
 | | **Linux x86_64** | **macOS x86_64** |
 | --- | --- | --- |
 | **Python** | **None required** (private CPython 3.12 bundled) | **None required** (private CPython 3.12 bundled) |
-| **Baseline** | Built on Ubuntu 22.04 (**glibc 2.35**); newer distributions are fine | macOS on Intel (x86_64) |
-| **Disk** | ~144–148 MiB per executable, plus a runtime cache on first launch | ~100 MiB per `.zip`, plus a runtime cache |
+| **Baseline** | Built on Ubuntu 22.04 (**glibc 2.35**); newer distributions are fine | macOS on Intel (x86_64), from the 19 November 2026 release |
+| **Disk** | ~185–480 MiB per executable (the Server with inference is the largest), plus a runtime cache on first launch | ~100 MiB per `.zip`, plus a runtime cache |
 | **Privileges** | Run as the user who will run the services | Run as the user who will run the services |
 
 > **Linux note:** the binaries need glibc 2.35 or newer. On an older distribution they may not start.
@@ -197,11 +262,13 @@ The packages need an internet connection during setup.
 
 ## 🍎 Quick start (macOS)
 
+The latest release is Linux-only, so these commands download the newest macOS apps, from the [19 November 2026 release](https://github.com/vinithbraj/smto/releases/tag/release.1ce43f7d0f3bba954b759dd67c3709b19ce9dbe2). They predate most of [What's new](#-whats-new).
+
 1. **Download and verify** the two bundles:
 
    ```bash
    mkdir -p ~/smto && cd ~/smto
-   base=https://github.com/vinithbraj/smto/releases/latest/download
+   base=https://github.com/vinithbraj/smto/releases/download/release.1ce43f7d0f3bba954b759dd67c3709b19ce9dbe2
    curl -L -O "$base/SMTO-server-macos-x86_64.zip" -O "$base/SMTO-gateway-macos-x86_64.zip" -O "$base/SHA256SUMS-macos-x86_64"
    grep -E 'SMTO-(server|gateway)-macos' SHA256SUMS-macos-x86_64 | shasum -a 256 -c -
    ```
@@ -303,6 +370,9 @@ Once a model is connected, the Gateway can expose many **skills** (each a set of
 | **Memory** | Recall/save reusable lessons across conversations. |
 | **Proxmox VE** | Manage servers, VMs, containers (disabled by default). |
 | **Agent KV Store** | A small durable notebook inside each conversation. |
+| **Skill library** | Nearly 2,000 offline instruction playbooks, from SQL tuning to Slurm and Kubernetes; the agent loads only the ones a job needs. |
+| **Code workspace** | Edit and check project code in the browser, with diagnostics and Git history. |
+| **MCP connections** *(next release)* | Tools from Model Context Protocol servers, hosted or local, added per task with `@use_mcp`. |
 
 Capabilities are **selected/authorized separately** from installing their dependencies, and some features depend on your host (e.g. a working browser for the Web skill).
 
@@ -333,7 +403,8 @@ Every line should end in `OK`. A matching checksum shows the file wasn't damaged
 Please read before relying on these builds:
 
 - **Product version 0.10.0, `dev` channel.** Releases are development builds named after their source commit.
-- **Validation skipped for this build.** The release notes record that artifact validation was not run (`--validate` was not supplied). For the `.deb` packages, structure checks passed; extraction, launcher, install/upgrade/remove, boot services, desktop permissions and Gatekeeper were not exercised. The macOS build's validation was also skipped.
+- **Validation skipped for this build.** The release notes record that artifact validation was not run (`--validate` was not supplied). For the `.deb` packages, structure checks passed; extraction, launcher, install/upgrade/remove, boot services and desktop permissions were not exercised. The 19 November macOS build's validation was also skipped, and Gatekeeper was not exercised.
+- **Linux-only latest release.** The newest macOS apps are Intel builds from 19 November 2026 and lack most of [What's new](#-whats-new). Features marked *next release* are in the source code but not yet in any download.
 - **Not signed / not notarized.** You may need to trust the files yourself, or follow your organization's software policy.
 - **Linux glibc:** built on Ubuntu 22.04 (glibc 2.35). Older distributions may be incompatible.
 - **A binary can't gain capabilities its host lacks.** Browser, GPU, desktop, and model-provider features depend on your machine and configuration.

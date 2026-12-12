@@ -126,6 +126,15 @@ light/dark artwork chosen by the same theme rules as site.css, CSS-only install 
 .model-options h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
 .model-options p { margin: 0; font-size: .92rem; }
 
+/* What's new and research -------------------------------------------------------------- */
+.whats-new { background: var(--smto-surface); border-block: 1px solid var(--smto-border); }
+.research { border-top: 1px solid var(--smto-border); }
+.research-media { margin: 0; }
+.research-media figcaption { margin: .75rem 0 0; }
+.research-grid { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.research-prompts .prompt-quote { margin: 0; }
+.research-license a { color: var(--smto-text-muted); }
+
 /* Control ------------------------------------------------------------------------- */
 .proof-list { margin: 0 0 1.5rem; padding: 0; list-style: none; border-top: 1px solid var(--smto-border-strong); }
 .proof-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--smto-border); }

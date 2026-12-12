@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="static/site.css?v=c281582900f51c41">
   <link rel="stylesheet" href="static/disclosure_controls.css?v=ac3352ad86afea1f">
   
-  <link rel="stylesheet" href="static/home.css?v=070e8cc3e5bd5b64">
+  <link rel="stylesheet" href="static/home.css?v=0ea7394a3ca2253e">
   
   <link rel="alternate" type="application/rss+xml" title="SMTO releases" href="feed.xml">
   <script src="static/site.js?v=b97f9f5422ff9e18" defer></script>
@@ -87,6 +87,7 @@
         <div class="cta-row">
           <a class="btn btn-primary" href="#get-smto">Get SMTO <span class="arrow" aria-hidden="true">→</span></a>
           <a class="arrow-link" href="#how-it-works">See how it works <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="arrow-link" href="#research">SMTO for research <span class="arrow" aria-hidden="true">→</span></a>
         </div>
         <p class="hero-note">Linux and macOS · Self-contained downloads · No SMTO cloud account</p>
         <p class="hero-license fineprint licensing-summary">Free for personal, noncommercial use only. Commercial and organizational use requires a separate license.</p>
@@ -97,8 +98,8 @@
         <div class="hero-art" aria-hidden="true"></div>
         <div class="window window--browser">
   <div class="window-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-address">127.0.0.1:8011</span></div>
-  <img class="screen screen-light" src="static/product-hero-light.webp?v=ce7f249bba881243" width="2000" height="1250" alt="The SMTO workspace. The request “Find what&#39;s using disk space in ~/Downloads and summarise it” is followed by the model&#39;s progress notes and an answer with a table of the five largest items. The composer below shows that the task runs on the localhost Gateway." loading="eager" decoding="async">
-  <img class="screen screen-dark" src="static/product-hero-dark.webp?v=bc803bd182830efd" width="2000" height="1250" alt="The SMTO workspace. The request “Find what&#39;s using disk space in ~/Downloads and summarise it” is followed by the model&#39;s progress notes and an answer with a table of the five largest items. The composer below shows that the task runs on the localhost Gateway." loading="lazy" decoding="async">
+  <img class="screen screen-light" src="static/product-hero-light.webp?v=bb3c737fa3e38c51" width="2000" height="1250" alt="The SMTO workspace. The request “Find what&#39;s using disk space in ~/Downloads and summarise it” is followed by the model&#39;s progress notes and an answer with a table of the five largest items. The composer below shows Agent mode and the localhost Gateway." loading="eager" decoding="async">
+  <img class="screen screen-dark" src="static/product-hero-dark.webp?v=bd46462a1b9fb47b" width="2000" height="1250" alt="The SMTO workspace. The request “Find what&#39;s using disk space in ~/Downloads and summarise it” is followed by the model&#39;s progress notes and an answer with a table of the five largest items. The composer below shows Agent mode and the localhost Gateway." loading="lazy" decoding="async">
 </div>
       </figure>
       <p class="hero-caption">Progress notes, then an answer built from the commands that ran. Captured from SMTO with sample files and scripted model replies.</p>
@@ -128,6 +129,20 @@
       <div class="facts" role="list" aria-label="At a glance">
         <div class="fact" role="listitem"><p class="fact-value">Linux · macOS</p><p class="fact-label">Self-contained downloads. Python is bundled.</p></div><div class="fact" role="listitem"><p class="fact-value">vLLM · llama.cpp</p><p class="fact-label">Manage local models on Linux, or connect an online provider.</p></div><div class="fact" role="listitem"><p class="fact-value">Many computers</p><p class="fact-label">Put a Gateway on each machine and choose one per task.</p></div><div class="fact" role="listitem"><p class="fact-value">Every step</p><p class="fact-label">Commands, results and approvals stay on record.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section id="new" class="section whats-new" aria-labelledby="new-heading">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">What&#39;s new</p>
+        <h2 id="new-heading">More tools, more computers, more control.</h2>
+        <p>SMTO now connects to MCP servers, lets one task use several computers, ships an offline skill library and a Code workspace, gives the Inference page model tools, and sorts risky commands into safeguard tiers. MCP connections, several computers in one task, safeguard tiers, task tabs and approved drafts are in the source code now and arrive with the next downloadable release.</p>
+      </div>
+      <div class="rule-grid rule-grid--4 new-grid">
+        <article><h3>MCP connections</h3><p>Connect Model Context Protocol servers: hosted apps you sign in to, local servers started with npx, uvx or Docker, or servers already set up on a Gateway&#39;s computer. A task uses one only when you add it with @use_mcp.</p></article><article><h3>Several computers, one task</h3><p>Add a second Gateway to a task and choose which computer runs each capability, such as Python on a GPU server and everything else on your workstation. The runtime routes each call; the model doesn&#39;t have to.</p></article><article><h3>An offline skill library</h3><p>Nearly 2,000 instruction playbooks for databases, cloud command lines, Slurm, Kubernetes, documents and more ship with SMTO. The agent loads only the ones a job needs and asks before using an “Ask first” skill.</p></article><article><h3>Code workspace</h3><p>Edit and check project code in a browser editor with diagnostics, large-file paging and a read-only Source Control Graph. Each Code task gets its own card and inbox.</p></article><article><h3>Model tools</h3><p>On the Inference page, convert a Hugging Face checkpoint to GGUF, quantize it to Q8_0, Q5_K_M or Q4_K_M, and let auto-fit place NVIDIA DFlash draft models for speculative decoding.</p></article><article><h3>Safeguard tiers</h3><p>Commands that could stop a machine, destroy data or interrupt a service fall into Critical, Destructive and Disruptive tiers. Set each tier to run, ask or block; Gateways enforce the same choice.</p></article><article><h3>Split view and task tabs</h3><p>Read the answer, the model&#39;s steps and each command&#39;s output side by side, or give each task its own tab. Stop a long thought, steer a running step, or stop every active run at once.</p></article><article><h3>Approved drafts</h3><p>When the model drafts a message or a change, edit it and approve it. Later steps use exactly what you approved, and near-copies come back to you for review.</p></article>
+      </div>
+      <p class="fineprint section-foot">Also new: a prompt library you can search by meaning, Stop thinking, conversation export, faster recovery after a restart, a guided uninstaller, and Metal builds of managed llama.cpp for Apple Silicon Macs, which arrive with the next macOS download.</p>
     </div>
   </section>
 
@@ -184,8 +199,8 @@
           
           <div class="window">
   <div class="window-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span></div>
-  <img class="screen screen-light" src="static/product-activity-light.webp?v=fe068682490e089c" width="1400" height="1166" alt="SMTO task activity in Debug mode. The group “Measuring the largest items in ~/Downloads” lists two completed shell steps, df -h / and du -sh ./* | sort -rh | head -n 8, each with exit 0 and its captured output." loading="lazy" decoding="async">
-  <img class="screen screen-dark" src="static/product-activity-dark.webp?v=1e739f2606d37a1c" width="1400" height="1166" alt="SMTO task activity in Debug mode. The group “Measuring the largest items in ~/Downloads” lists two completed shell steps, df -h / and du -sh ./* | sort -rh | head -n 8, each with exit 0 and its captured output." loading="lazy" decoding="async">
+  <img class="screen screen-light" src="static/product-activity-light.webp?v=7066f036708656e7" width="1400" height="815" alt="SMTO task activity in Debug mode. The group “Measuring the largest items in ~/Downloads” lists two completed shell steps, df -h / and du -sh ./* | sort -rh | head -n 8, each with exit 0, and the captured output of the second." loading="lazy" decoding="async">
+  <img class="screen screen-dark" src="static/product-activity-dark.webp?v=4dc19bf9d2e54e0f" width="1400" height="815" alt="SMTO task activity in Debug mode. The group “Measuring the largest items in ~/Downloads” lists two completed shell steps, df -h / and du -sh ./* | sort -rh | head -n 8, each with exit 0, and the captured output of the second." loading="lazy" decoding="async">
 </div>
         </div>
       </article>
@@ -201,8 +216,8 @@
           
           <div class="window">
   <div class="window-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span></div>
-  <img class="screen screen-light" src="static/product-approval-light.webp?v=9b1edb1a6e86fac3" width="1382" height="1022" alt="An “Approval needed” card in SMTO showing the shell command that moves two Ubuntu ISO files to /mnt/backup/isos, an “Apply decision to” selector set to “This action”, and the buttons Approve once, Allow, Deny / stop task and Open Permissions." loading="lazy" decoding="async">
-  <img class="screen screen-dark" src="static/product-approval-dark.webp?v=f2db4318270f0b55" width="1382" height="1022" alt="An “Approval needed” card in SMTO showing the shell command that moves two Ubuntu ISO files to /mnt/backup/isos, an “Apply decision to” selector set to “This action”, and the buttons Approve once, Allow, Deny / stop task and Open Permissions." loading="lazy" decoding="async">
+  <img class="screen screen-light" src="static/product-approval-light.webp?v=cfa11ae4b52dbadc" width="1400" height="717" alt="An “Approval needed” card in SMTO showing the shell command that moves two Ubuntu ISO files to /mnt/backup/isos, an “Apply decision to” selector set to “This action”, and the buttons Approve once, Allow, Deny / stop task and Open Permissions." loading="lazy" decoding="async">
+  <img class="screen screen-dark" src="static/product-approval-dark.webp?v=aae15e18c26db007" width="1400" height="717" alt="An “Approval needed” card in SMTO showing the shell command that moves two Ubuntu ISO files to /mnt/backup/isos, an “Apply decision to” selector set to “This action”, and the buttons Approve once, Allow, Deny / stop task and Open Permissions." loading="lazy" decoding="async">
 </div>
         </div>
       </article>
@@ -218,16 +233,50 @@
           
           <div class="window">
   <div class="window-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span></div>
-  <img class="screen screen-light" src="static/product-ask-light.webp?v=7e28c0cc32439817" width="1400" height="682" alt="An SMTO question card asking how to save four new action items because action-items.md already lists two, with suggested answers and a field for another answer." loading="lazy" decoding="async">
-  <img class="screen screen-dark" src="static/product-ask-dark.webp?v=418dfdc3dfb08f40" width="1400" height="682" alt="An SMTO question card asking how to save four new action items because action-items.md already lists two, with suggested answers and a field for another answer." loading="lazy" decoding="async">
+  <img class="screen screen-light" src="static/product-ask-light.webp?v=529e4391b227a9df" width="1400" height="875" alt="An SMTO question card asking how to save four new action items because action-items.md already lists two, with suggested answers and a field for another answer." loading="lazy" decoding="async">
+  <img class="screen screen-dark" src="static/product-ask-dark.webp?v=987f0516f6079518" width="1400" height="875" alt="An SMTO question card asking how to save four new action items because action-items.md already lists two, with suggested answers and a field for another answer." loading="lazy" decoding="async">
 </div>
         </div>
       </article>
       
       <article class="tour-row tour-row--flip" aria-labelledby="tour-4-heading">
         <div class="tour-copy">
+          <p class="eyebrow">Split view</p>
+          <h3 id="tour-4-heading">The answer and the work, side by side.</h3>
+          <p>Turn on split view to keep the answer in one pane while the model&#39;s steps and every command, with its input and output, stay visible beside it. Resize or move the panes, or hide the ones you don&#39;t need.</p>
+          <ul class="check-list"><li>Prose, Thinking and Execution panes</li><li>Each command with its input and output</li><li>Your layout is remembered</li></ul>
+        </div>
+        <div class="tour-media">
+          
+          <div class="window">
+  <div class="window-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span></div>
+  <img class="screen screen-light" src="static/product-split-light.webp?v=5029f1754b23f805" width="1400" height="1120" alt="SMTO in split view. A Prose pane shows the disk-space answer with a table of the largest items; a Thinking pane lists the two steps the model took; an Execution pane shows the du command with its output." loading="lazy" decoding="async">
+  <img class="screen screen-dark" src="static/product-split-dark.webp?v=d89b8d2f13393ce8" width="1400" height="1120" alt="SMTO in split view. A Prose pane shows the disk-space answer with a table of the largest items; a Thinking pane lists the two steps the model took; an Execution pane shows the du command with its output." loading="lazy" decoding="async">
+</div>
+        </div>
+      </article>
+      
+      <article class="tour-row" aria-labelledby="tour-5-heading">
+        <div class="tour-copy">
+          <p class="eyebrow">Safeguards</p>
+          <h3 id="tour-5-heading">Risky commands, sorted by what they could break.</h3>
+          <p>SMTO recognises commands that could stop a machine, permanently delete data or interrupt a service. For each tier, choose whether those commands run, wait for your approval or are blocked.</p>
+          <ul class="check-list"><li>Critical, Destructive and Disruptive tiers</li><li>Run, ask or block, per tier</li><li>Gateways enforce the same choice</li></ul>
+        </div>
+        <div class="tour-media">
+          
+          <div class="window">
+  <div class="window-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span></div>
+  <img class="screen screen-light" src="static/product-safeguards-light.webp?v=6781331fde831d26" width="1400" height="962" alt="SMTO Settings, Security section. The “Unsafe actions” policy is set to Ask; the Critical tier is set to Block, and the open Destructive tier explains which actions it covers, with the choices Use global, Run blindly, Ask and Block." loading="lazy" decoding="async">
+  <img class="screen screen-dark" src="static/product-safeguards-dark.webp?v=3e83fef69a0ee9ab" width="1400" height="962" alt="SMTO Settings, Security section. The “Unsafe actions” policy is set to Ask; the Critical tier is set to Block, and the open Destructive tier explains which actions it covers, with the choices Use global, Run blindly, Ask and Block." loading="lazy" decoding="async">
+</div>
+        </div>
+      </article>
+      
+      <article class="tour-row tour-row--flip" aria-labelledby="tour-6-heading">
+        <div class="tour-copy">
           <p class="eyebrow">Workflows</p>
-          <h3 id="tour-4-heading">Make it routine.</h3>
+          <h3 id="tour-6-heading">Make it routine.</h3>
           <p>Save a request as a workflow, run it whenever you need it or on a schedule, and look back at every run.</p>
           <ul class="check-list"><li>Reusable requests, one click to run</li><li>Schedules and reminders</li><li>Run history for every workflow</li></ul>
         </div>
@@ -235,8 +284,8 @@
           
           <div class="window">
   <div class="window-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span></div>
-  <img class="screen screen-light" src="static/product-workflows-light.webp?v=cb29e0b38772e15d" width="1282" height="1065" alt="The SMTO Workflows page listing saved workflows such as “Weekly disk space report”, “Nightly backup check” and “Meeting notes to action items”, each with Run now, Schedule, Edit and History buttons." loading="lazy" decoding="async">
-  <img class="screen screen-dark" src="static/product-workflows-dark.webp?v=b9f15fefad72e10b" width="1282" height="1065" alt="The SMTO Workflows page listing saved workflows such as “Weekly disk space report”, “Nightly backup check” and “Meeting notes to action items”, each with Run now, Schedule, Edit and History buttons." loading="lazy" decoding="async">
+  <img class="screen screen-light" src="static/product-workflows-light.webp?v=45864782df3f07f3" width="1400" height="875" alt="The SMTO Workflows page listing saved workflows such as “Weekly disk space report”, “Nightly backup check” and “Meeting notes to action items”, each with Run now, Schedule, Edit and History buttons." loading="lazy" decoding="async">
+  <img class="screen screen-dark" src="static/product-workflows-dark.webp?v=9a73d2555b35076f" width="1400" height="875" alt="The SMTO Workflows page listing saved workflows such as “Weekly disk space report”, “Nightly backup check” and “Meeting notes to action items”, each with Run now, Schedule, Edit and History buttons." loading="lazy" decoding="async">
 </div>
         </div>
       </article>
@@ -279,13 +328,13 @@
       <div class="feature-copy">
         <p class="eyebrow">Work where you want</p>
         <h2 id="computers-heading">One workspace. All your computers.</h2>
-        <p>Your AI doesn&#39;t have to work on the computer in front of you. Install a Gateway on a laptop, workstation or server, then choose the machine that has the files or tools a task needs.</p>
-        <ul class="check-list"><li>Each computer keeps its own files, credentials and permissions</li><li>See connection status and updates for every Gateway</li><li>Choosing a computer doesn&#39;t share files with the others</li></ul>
+        <p>Your AI doesn&#39;t have to work on the computer in front of you. Install a Gateway on a laptop, workstation or server, then choose the machine that has the files or tools a task needs. One task can use several: pick which computer runs each capability.</p>
+        <ul class="check-list"><li>Route each capability to the computer that should run it</li><li>Run MCP servers on the computer that has the app or account</li><li>Each computer keeps its own files, credentials and permissions</li><li>Choosing a computer doesn&#39;t share files with the others</li></ul>
       </div>
       <div class="feature-media"><div class="window">
   <div class="window-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span></div>
-  <img class="screen screen-light" src="static/product-gateways-light.webp?v=f89403b025330d19" width="1400" height="676" alt="SMTO Settings in dark mode showing the Gateways section: two Gateways, localhost and LocalMachine, both connected and switched on, with buttons to add a Gateway and check for updates." loading="lazy" decoding="async">
-  <img class="screen screen-dark" src="static/product-gateways-dark.webp?v=cad3777704e8bc88" width="1400" height="676" alt="SMTO Settings in dark mode showing the Gateways section: two Gateways, localhost and LocalMachine, both connected and switched on, with buttons to add a Gateway and check for updates." loading="lazy" decoding="async">
+  <img class="screen screen-light" src="static/product-routing-light.webp?v=d4a091d09899095c" width="1400" height="871" alt="The SMTO dialog “Choose where each capability runs” for a task with two Gateways, localhost (the default) and gpu-server. Shell and Email / SMTP stay on localhost; Python is set to run on gpu-server." loading="lazy" decoding="async">
+  <img class="screen screen-dark" src="static/product-routing-dark.webp?v=1c19cc12760320f2" width="1400" height="871" alt="The SMTO dialog “Choose where each capability runs” for a task with two Gateways, localhost (the default) and gpu-server. Shell and Email / SMTP stay on localhost; Python is set to run on gpu-server." loading="lazy" decoding="async">
 </div></div>
     </div>
   </section>
@@ -297,16 +346,44 @@
         <h2 id="models-heading">Bring your own model.</h2>
         <p>SMTO isn&#39;t a model provider. Connect a compatible model running on your own hardware or a supported online service, and keep the same workspace, tools and history when you change models.</p>
         <div class="model-options">
-          <article><h3>Local models</h3><p>Run a model on hardware you control. On Linux, the Inference page can install, start and monitor vLLM and llama.cpp models for you.</p></article>
+          <article><h3>Local models</h3><p>Run a model on hardware you control. On Linux, the Inference page installs, starts and monitors vLLM and llama.cpp, converts Hugging Face checkpoints to GGUF and quantizes them, and fits speculative-decoding draft models alongside the main model.</p></article>
           <article><h3>Online models</h3><p>Connect a supported hosted model service when that&#39;s the right fit.</p></article>
         </div>
         <p class="fineprint">The name reflects SMTO&#39;s roots in smaller models, not a limit on model size. The model you choose still shapes the quality of its reasoning and answers.</p>
       </div>
       <div class="feature-media"><div class="window">
   <div class="window-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span></div>
-  <img class="screen screen-light" src="static/product-models-light.webp?v=314e90b1ad47ef63" width="1400" height="1026" alt="SMTO Settings with Model routing open. The Main model entry shows the endpoint http://127.0.0.1:8080/v1, an Auto-select model switch, an API key field and a generation profile." loading="lazy" decoding="async">
-  <img class="screen screen-dark" src="static/product-models-dark.webp?v=408a326e5161b324" width="1400" height="1026" alt="SMTO Settings with Model routing open. The Main model entry shows the endpoint http://127.0.0.1:8080/v1, an Auto-select model switch, an API key field and a generation profile." loading="lazy" decoding="async">
+  <img class="screen screen-light" src="static/product-models-light.webp?v=5d089ebc9f90b430" width="1400" height="875" alt="SMTO Settings with Model routing open. The Main model entry shows the endpoint http://127.0.0.1:8080/v1, an Auto-select model switch, an API key field and a generation profile." loading="lazy" decoding="async">
+  <img class="screen screen-dark" src="static/product-models-dark.webp?v=8c8f68c0cd605f3d" width="1400" height="875" alt="SMTO Settings with Model routing open. The Main model entry shows the endpoint http://127.0.0.1:8080/v1, an Auto-select model switch, an API key field and a generation profile." loading="lazy" decoding="async">
 </div></div>
+    </div>
+  </section>
+
+  <section id="research" class="section research" aria-labelledby="research-heading">
+    <div class="shell">
+      <div class="feature-split">
+        <div class="feature-copy">
+          <p class="eyebrow">For research</p>
+          <h2 id="research-heading">Research with small local models.</h2>
+          <p>Many labs can&#39;t send their data to a hosted AI, or spend a grant on per-token fees. SMTO lets an open model that fits on a lab workstation carry out multi-step work on your own machines, and keeps a record of every step for your notes and methods.</p>
+        </div>
+        <figure class="feature-media research-media">
+          <div class="window">
+  <div class="window-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span></div>
+  <img class="screen screen-light" src="static/product-research-light.webp?v=ae4fcbaf13559521" width="1400" height="901" alt="An SMTO conversation with the request “Summarise reaction times by condition in stroop-pilot.csv”. Progress notes say the model looked at the file and computed statistics with pandas; the answer is a table of n, mean and SD of reaction time for the congruent, neutral and incongruent conditions, noting that incongruent trials were 78.3 ms slower and that no significance test was run." loading="lazy" decoding="async">
+  <img class="screen screen-dark" src="static/product-research-dark.webp?v=34b4f8f3b0b53efb" width="1400" height="901" alt="An SMTO conversation with the request “Summarise reaction times by condition in stroop-pilot.csv”. Progress notes say the model looked at the file and computed statistics with pandas; the answer is a table of n, mean and SD of reaction time for the congruent, neutral and incongruent conditions, noting that incongruent trials were 78.3 ms slower and that no significance test was run." loading="lazy" decoding="async">
+</div>
+          <figcaption class="fineprint">Captured from SMTO with a sample data file and scripted model replies.</figcaption>
+        </figure>
+      </div>
+      <div class="rule-grid rule-grid--3 research-grid">
+        <article><h3>Data stays on your hardware.</h3><p>Run the model, the controller and the tools on machines your group controls, so participant data, unpublished results and licensed datasets don&#39;t have to go to an AI service. Your data-use agreements and approvals still apply.</p></article><article><h3>Small models, real tasks.</h3><p>Focused context, the right tools for each step, saved progress and playbooks help smaller open models finish multi-step work. Results still depend on the model, so test it on tasks like yours.</p></article><article><h3>A record for your methods.</h3><p>Each task keeps the commands it ran, their output, the computer they ran on and your approvals. Export a conversation as an archive, and set a fixed seed where your model server supports one.</p></article><article><h3>Compare models on equal terms.</h3><p>Swap models and quantizations behind the same tools, skills and task structure. Convert and quantize checkpoints on the Inference page, then run the same request again.</p></article><article><h3>Work where the data lives.</h3><p>Put a Gateway on an analysis server or a lab workstation. Python, PDF and document tools handle the analysis, and bundled skills cover Slurm, databases and cloud command lines.</p></article><article><h3>No per-token bills.</h3><p>A local model has no usage fees, so you can rerun an analysis, a batch of documents or a model comparison as often as the work needs, or schedule it overnight.</p></article>
+      </div>
+      <h3 class="prompts-heading">Try asking</h3>
+      <div class="rule-grid rule-grid--3 prompts research-prompts">
+        <p class="prompt-quote">“Summarise reaction times by condition in stroop-pilot.csv: n, mean and SD, correct trials only.”</p><p class="prompt-quote">“Read the PDFs in papers/ and put each study&#39;s sample size, population and primary outcome into a spreadsheet.”</p><p class="prompt-quote">“Submit preprocess.sbatch with Slurm, watch the job and tell me when it finishes or fails.”</p>
+      </div>
+      <p class="fineprint section-foot research-license">Using SMTO for a university, hospital, lab or other institution is organizational use and needs a separate written license. Personal learning and experimentation fall under the personal-use terms. <a href="legal/proprietary-license/">Read licensing terms</a></p>
     </div>
   </section>
 
@@ -318,7 +395,7 @@
         <p>Tools are grouped into Skills. Turn on the ones your tasks need; access to each is still checked separately.</p>
       </div>
       <div class="rule-grid rule-grid--4 capability-grid">
-        <article><h3>Shell and files</h3><p>Run commands and make exact, checked edits to files on the selected computer.</p></article><article><h3>Python</h3><p>Calculate, analyse data and transform files with a Python runtime.</p></article><article><h3>Documents</h3><p>Read and create Word, Excel, PowerPoint and PDF files, with OCR for scans.</p></article><article><h3>Web research</h3><p>Search public sources and read pages, or drive a browser where one is available.</p></article><article><h3>Knowledge and memory</h3><p>Search your own documents and keep lessons that carry across conversations.</p></article><article><h3>Schedules</h3><p>Run saved workflows later or on a schedule, and get notified when they finish.</p></article><article><h3>Connected services</h3><p>GitHub, Gmail, Google Workspace, Microsoft 365, Slack and more, with your own credentials.</p></article><article><h3>On your phone</h3><p>Use the same workspace from a phone browser, in light or dark.</p></article>
+        <article><h3>Shell and files</h3><p>Run commands and make exact, checked edits to files on the selected computer.</p></article><article><h3>Python</h3><p>Calculate, analyse data and transform files with a Python runtime.</p></article><article><h3>Documents</h3><p>Read and create Word, Excel, PowerPoint and PDF files, with OCR for scans.</p></article><article><h3>Web research</h3><p>Search public sources and read pages, or drive a browser where one is available.</p></article><article><h3>Knowledge and memory</h3><p>Search your own documents and keep lessons that carry across conversations.</p></article><article><h3>Skill library</h3><p>Nearly 2,000 offline playbooks, from SQL tuning to Slurm. The agent loads only the ones a job needs.</p></article><article><h3>MCP connections</h3><p>Use tools from Model Context Protocol servers, hosted or local, chosen per task with @use_mcp.</p></article><article><h3>Connected services</h3><p>GitHub, Gmail, Google Workspace, Microsoft 365, Slack and more, with your own credentials.</p></article><article><h3>Code workspace</h3><p>Edit and check project code in the browser, with diagnostics and Git history.</p></article><article><h3>Schedules</h3><p>Run saved workflows later or on a schedule, and get notified when they finish.</p></article><article><h3>Prompt library</h3><p>Save prompts in each workspace and find them again by meaning.</p></article><article><h3>On your phone</h3><p>Use the same workspace from a phone browser, in light or dark.</p></article>
       </div>
       <p class="section-foot link-row"><a class="arrow-link" href="manual/">See every Skill in the manual <span class="arrow" aria-hidden="true">→</span></a> <a class="arrow-link" href="#compare">Compare tools and approaches <span class="arrow" aria-hidden="true">↓</span></a></p>
     </div>
@@ -333,7 +410,7 @@
       </div>
       <div>
         <ul class="proof-list">
-          <li><strong>See the activity</strong><span>Review tool actions, results, and errors.</span></li><li><strong>Approve when needed</strong><span>Restricted access can pause for your decision.</span></li><li><strong>Know where it runs</strong><span>Choose the computer or connected service a task may use.</span></li>
+          <li><strong>See the activity</strong><span>Review tool actions, results, and errors.</span></li><li><strong>Approve when needed</strong><span>Restricted access can pause for your decision.</span></li><li><strong>Know where it runs</strong><span>Choose the computer or connected service a task may use.</span></li><li><strong>Block what could break things</strong><span>Set critical, destructive and disruptive commands to ask first or be blocked.</span></li>
         </ul>
         <p class="fineprint">Online model providers and connected services may receive the information required for a task. Review your connections and permissions before sharing sensitive data.</p>
         
@@ -638,15 +715,15 @@
               
               <tr><th scope="row">Privacy boundary</th><td data-product="smto">Local-first option; remote data flow depends on setup</td><td data-product="langchain">Deployment-dependent</td><td data-product="langgraph">Deployment-dependent</td><td data-product="crewai">Deployment-dependent</td><td data-product="n8n">Cloud or self-hosted</td><td data-product="codex">Interface/<wbr>model-dependent</td><td data-product="claude-code">Provider/<wbr>setup-dependent</td><td data-product="cline">Model/<wbr>setup-dependent</td><td data-product="continue">Model/<wbr>setup-dependent</td><td data-product="openhands">Backend/<wbr>model-dependent</td></tr>
               
-              <tr><th scope="row">Tool actions</th><td data-product="smto">Files, shell, web, connected services</td><td data-product="langchain">Compose tools</td><td data-product="langgraph">Configure nodes/<wbr>tools</td><td data-product="crewai">Configure tools</td><td data-product="n8n">Connected nodes</td><td data-product="codex">File/<wbr>shell/<wbr>code tools</td><td data-product="claude-code">File/<wbr>shell/<wbr>code tools</td><td data-product="cline">File/<wbr>shell/<wbr>code tools</td><td data-product="continue">Editor tools /<wbr> MCP</td><td data-product="openhands">Agent tools and sandboxes</td></tr>
+              <tr><th scope="row">Tool actions</th><td data-product="smto">Files, shell, web, connected services, MCP servers</td><td data-product="langchain">Compose tools</td><td data-product="langgraph">Configure nodes/<wbr>tools</td><td data-product="crewai">Configure tools</td><td data-product="n8n">Connected nodes</td><td data-product="codex">File/<wbr>shell/<wbr>code tools</td><td data-product="claude-code">File/<wbr>shell/<wbr>code tools</td><td data-product="cline">File/<wbr>shell/<wbr>code tools</td><td data-product="continue">Editor tools /<wbr> MCP</td><td data-product="openhands">Agent tools and sandboxes</td></tr>
               
-              <tr><th scope="row">Human approvals</th><td data-product="smto">Capability/<wbr>resource requests and policy checks</td><td data-product="langchain">Configurable</td><td data-product="langgraph">Interrupt /<wbr> review</td><td data-product="crewai">Human feedback</td><td data-product="n8n">Workflow design</td><td data-product="codex">Approval modes</td><td data-product="claude-code">Permission controls</td><td data-product="cline">Approval options</td><td data-product="continue">Ask-first policies</td><td data-product="openhands">Configuration-dependent</td></tr>
+              <tr><th scope="row">Human approvals</th><td data-product="smto">Capability/<wbr>resource requests, policy checks, unsafe-action tiers</td><td data-product="langchain">Configurable</td><td data-product="langgraph">Interrupt /<wbr> review</td><td data-product="crewai">Human feedback</td><td data-product="n8n">Workflow design</td><td data-product="codex">Approval modes</td><td data-product="claude-code">Permission controls</td><td data-product="cline">Approval options</td><td data-product="continue">Ask-first policies</td><td data-product="openhands">Configuration-dependent</td></tr>
               
               <tr><th scope="row">Durable state</th><td data-product="smto">Saved tasks, pause/<wbr>resume and continuation</td><td data-product="langchain">Via LangGraph</td><td data-product="langgraph">Built-in checkpoints</td><td data-product="crewai">Flows and memory</td><td data-product="n8n">Execution history</td><td data-product="codex">Sessions/<wbr>tasks</td><td data-product="claude-code">Sessions/<wbr>tasks</td><td data-product="cline">Sessions</td><td data-product="continue">Sessions</td><td data-product="openhands">Agent conversations/<wbr>state</td></tr>
               
               <tr><th scope="row">Scheduled work</th><td data-product="smto">Built-in; requires available runtime/<wbr>tools</td><td data-product="langchain">Configure deployment</td><td data-product="langgraph">Configure deployment</td><td data-product="crewai">Configure deployment</td><td data-product="n8n">Workflow triggers</td><td data-product="codex">Depends on surface</td><td data-product="claude-code">Depends on surface</td><td data-product="cline">Supported by surface</td><td data-product="continue">Automation setup</td><td data-product="openhands">Automation services</td></tr>
               
-              <tr><th scope="row">Multiple machines</th><td data-product="smto">Selectable Gateway per task</td><td data-product="langchain">Developer-defined</td><td data-product="langgraph">Developer-defined</td><td data-product="crewai">Via tools</td><td data-product="n8n">Remote integrations</td><td data-product="codex">Local/<wbr>remote/<wbr>cloud options</td><td data-product="claude-code">Local/<wbr>remote/<wbr>cloud options</td><td data-product="cline">Desktop SSH and other options</td><td data-product="continue">Environment-dependent</td><td data-product="openhands">Multiple backend options</td></tr>
+              <tr><th scope="row">Multiple machines</th><td data-product="smto">Selectable Gateways; route each capability to one</td><td data-product="langchain">Developer-defined</td><td data-product="langgraph">Developer-defined</td><td data-product="crewai">Via tools</td><td data-product="n8n">Remote integrations</td><td data-product="codex">Local/<wbr>remote/<wbr>cloud options</td><td data-product="claude-code">Local/<wbr>remote/<wbr>cloud options</td><td data-product="cline">Desktop SSH and other options</td><td data-product="continue">Environment-dependent</td><td data-product="openhands">Multiple backend options</td></tr>
               
               <tr><th scope="row">Context handling</th><td data-product="smto">Configurable head/<wbr>tail tool previews, output recovery and memory</td><td data-product="langchain">Middleware/<wbr>tools</td><td data-product="langgraph">Designed in state</td><td data-product="crewai">Memory and flows</td><td data-product="n8n">Node/<wbr>workflow design</td><td data-product="codex">Agent-managed</td><td data-product="claude-code">Agent-managed</td><td data-product="cline">Agent-managed</td><td data-product="continue">Context tools</td><td data-product="openhands">Agent-managed</td></tr>
               
@@ -741,8 +818,8 @@ smto-gateway --setup-wizard cli</code></pre></li>
           <div class="tab-panel tab-panel--macos">
             <ol class="install-steps">
               
-              <li><p class="install-step-title">Download the two apps and the checksums</p><pre class="code-block" data-copy="Copy" data-copied="Copied"><code>mkdir -p ~/smto &amp;&amp; cd ~/smto
-base=https://github.com/vinithbraj/smto/releases/latest/download
+              <li><p class="install-step-title">Download the two apps and the checksums from the newest macOS release</p><pre class="code-block" data-copy="Copy" data-copied="Copied"><code>mkdir -p ~/smto &amp;&amp; cd ~/smto
+base=https://github.com/vinithbraj/smto/releases/download/release.1ce43f7d0f3bba954b759dd67c3709b19ce9dbe2
 curl -L -O &#34;$base/SMTO-server-macos-x86_64.zip&#34; -O &#34;$base/SMTO-gateway-macos-x86_64.zip&#34; -O &#34;$base/SHA256SUMS-macos-x86_64&#34;</code></pre></li>
               
               <li><p class="install-step-title">Check the downloads, then unzip them</p><pre class="code-block" data-copy="Copy" data-copied="Copied"><code>grep -E &#39;SMTO-(server|gateway)-macos&#39; SHA256SUMS-macos-x86_64 | shasum -a 256 -c -
@@ -753,7 +830,7 @@ unzip -q SMTO-server-macos-x86_64.zip &amp;&amp; unzip -q SMTO-gateway-macos-x86
               <li><p class="install-step-title">Start the Server in another, then open http://127.0.0.1:8011</p><pre class="code-block" data-copy="Copy" data-copied="Copied"><code>./SMTO-server.app/Contents/MacOS/server --host 127.0.0.1 --port 8011 --manual-port 8013</code></pre></li>
               
             </ol>
-            <p class="install-note">The apps are built for Intel Macs and are not signed or notarized. If macOS blocks them, right-click each app and choose Open once, or follow your organization&#39;s software policy.</p>
+            <p class="install-note">The newest macOS apps are in the 19 November 2026 release; later releases are Linux-only so far. The apps are built for Intel Macs and are not signed or notarized. If macOS blocks them, right-click each app and choose Open once, or follow your organization&#39;s software policy.</p>
           </div>
           
         </div>
@@ -764,12 +841,12 @@ unzip -q SMTO-server-macos-x86_64.zip &amp;&amp; unzip -q SMTO-gateway-macos-x86
           </div>
           <div class="aside-card">
             <h3>Requirements</h3>
-            <ul class="check-list"><li>Linux x86_64 with glibc 2.35 or newer, or macOS on Intel</li><li>About 150 MB per component; Python is bundled</li><li>A model: local with llama.cpp or vLLM, or an online provider</li></ul>
+            <ul class="check-list"><li>Linux x86_64 with glibc 2.35 or newer, or macOS on Intel</li><li>About 190 to 480 MB per Linux component; Python is bundled</li><li>A model: local with llama.cpp or vLLM, or an online provider</li></ul>
           </div>
           <p class="fineprint">Current builds are development releases. They are not signed, and the macOS apps are not notarized. A matching SHA-256 checksum shows that a file arrived intact; it does not show who published it.</p>
           <div class="aside-actions">
             <a class="btn btn-primary" href="https://github.com/vinithbraj/smto/releases" rel="noopener noreferrer" target="_blank">All downloads on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="arrow-link" href="manual/#doc=install-startup">Read the full install guide <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="arrow-link" href="manual/#doc=install-downloads">Read the full install guide <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </aside>
       </div>

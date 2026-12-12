@@ -185,7 +185,9 @@
     for (const [input, rootsFor] of filters) if (visible(input) && input.value.trim())
       for (const root of rootsFor()) if (root?.isConnected) roots.add(root);
     for (const root of roots) if (root?.isConnected) observer.observe(root, {subtree: true, childList: true,
-      characterData: true, attributes: true, attributeFilter: ["hidden", "open", "class", "style", "inert", "aria-hidden", "data-task-collapsed"]});
+      characterData: true, attributes: true,
+      // data-task-tab: Tabbed view shows one task; choosing another tab changes what can match.
+      attributeFilter: ["hidden", "open", "class", "style", "inert", "aria-hidden", "data-task-collapsed", "data-task-tab"]});
   }
   /**
    * Register a search input and static or computed result roots for passive highlighting. Ignore
@@ -1006,8 +1008,17 @@
   // Window capture precedes dialog-specific handlers, including capture listeners.
   window.addEventListener("keydown", event => {
     if (event.isComposing || !bar) return;
-    if ((supported || foreground() === searchAdapter?.root) && (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "f") {
-      event.preventDefault(); event.stopImmediatePropagation(); open();
+    if ((event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "f") {
+      const buttonId = event.target.dataset?.uiFindButton;
+      const button = buttonId && event.target.form?.elements.namedItem(buttonId);
+      const useButton = button && !button.disabled;
+      if (!useButton && !supported && foreground() !== searchAdapter?.root) return;
+      event.preventDefault(); event.stopImmediatePropagation();
+      if (event.repeat) return;
+      if (useButton) {
+        if (opened) close({restoreFocus: false});
+        button.click();
+      } else open();
     } else if (opened && !navigationSurface() && event.key === "Escape") {
       event.preventDefault(); event.stopImmediatePropagation(); close();
     } else if (opened && event.target === field && event.key === "Enter" && !event.ctrlKey && !event.metaKey && !event.altKey) {

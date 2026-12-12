@@ -1,0 +1,380 @@
+/* Type stays visible beside the label while the independent status indicator changes. */
+.action-type-icon {
+  display: inline-flex;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 6px;
+  vertical-align: -3px;
+  color: var(--text-secondary, var(--muted));
+}
+.action-type-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.action-type-icon[hidden], .activity-action-count[hidden] { display: none; }
+.activity-status-icon { margin: 0; }
+.activity-action-count { flex: none; white-space: nowrap; color: var(--text-secondary, var(--muted)); font-size: .9em; }
+.task-activity-status[data-status-icon="true"]::before { display: none; }
+.task-activity-copy > :first-child { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.work-item { grid-template-columns: 16px 16px minmax(0, 1fr); }
+.work-item > .action-type-icon { margin: 1px 0 0; }
+.model-item > .work-icon { color: var(--text-secondary); }
+
+/* ---------------------------------------------------------------------------------------------
+ * Icon sets (ui_action_icon_set). action_icons.js stamps data-icon-set on each icon; the default
+ * line set has no attribute and keeps the rules above untouched. Every set stays inside the same
+ * 16px box so rows never shift when the set changes.
+ * ------------------------------------------------------------------------------------------- */
+#smto-action-icon-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+
+/* Per-kind hues: --ai-h is the main hue, --ai-h2 the accent. Derived colors mix with the theme's
+   text color, so they darken on light themes and lighten on dark or custom themes. */
+.action-type-icon {
+  --ai-h: #64748b; --ai-h2: #0ea5e9;
+  --ai-c: color-mix(in oklab, var(--ai-h) 78%, var(--text, #1d1d1f));
+  --ai-c2: color-mix(in oklab, var(--ai-h2) 78%, var(--text, #1d1d1f));
+  --ai-tile: color-mix(in oklab, var(--ai-h) 88%, #000);
+}
+.action-type-icon[data-action-type="thinking"] { --ai-h: #8b5cf6; --ai-h2: #ec4899; }
+.action-type-icon[data-action-type="shell"] { --ai-h: #10b981; --ai-h2: #f59e0b; }
+.action-type-icon[data-action-type="sequence"] { --ai-h: #6366f1; --ai-h2: #0ea5e9; }
+.action-type-icon[data-action-type="parallel"] { --ai-h: #06b6d4; --ai-h2: #8b5cf6; }
+.action-type-icon[data-action-type="batch"] { --ai-h: #f59e0b; --ai-h2: #ef4444; }
+.action-type-icon[data-action-type="file"] { --ai-h: #3b82f6; --ai-h2: #64748b; }
+.action-type-icon[data-action-type="edit"] { --ai-h: #f97316; --ai-h2: #3b82f6; }
+.action-type-icon[data-action-type="folder"] { --ai-h: #eab308; --ai-h2: #f97316; }
+.action-type-icon[data-action-type="search"] { --ai-h: #0ea5e9; --ai-h2: #f59e0b; }
+.action-type-icon[data-action-type="globe"] { --ai-h: #14b8a6; --ai-h2: #3b82f6; }
+.action-type-icon[data-action-type="database"] { --ai-h: #a855f7; --ai-h2: #d946ef; }
+.action-type-icon[data-action-type="code"] { --ai-h: #ec4899; --ai-h2: #8b5cf6; }
+.action-type-icon[data-action-type="schedule"] { --ai-h: #ef4444; --ai-h2: #f97316; }
+.action-type-icon[data-action-type="mail"] { --ai-h: #f43f5e; --ai-h2: #f59e0b; }
+.action-type-icon[data-action-type="activity"] { --ai-h: #22c55e; --ai-h2: #10b981; }
+.action-type-icon[data-action-type="key"] { --ai-h: #eab308; --ai-h2: #d97706; }
+.action-type-icon[data-action-type="server"] { --ai-h: #64748b; --ai-h2: #22c55e; }
+.action-type-icon[data-action-type="context"] { --ai-h: #6366f1; --ai-h2: #0ea5e9; }
+.action-type-icon[data-action-type="user"] { --ai-h: #f97316; --ai-h2: #f59e0b; }
+.action-type-icon[data-action-type="runtime"] { --ai-h: #71717a; --ai-h2: #0ea5e9; }
+.action-type-icon[data-action-type="screen"] { --ai-h: #06b6d4; --ai-h2: #64748b; }
+.action-type-icon[data-action-type="clipboard"] { --ai-h: #b45309; --ai-h2: #3b82f6; }
+.action-type-icon[data-action-type="chart"] { --ai-h: #10b981; --ai-h2: #3b82f6; }
+.action-type-icon[data-action-type="chat"] { --ai-h: #3b82f6; --ai-h2: #38bdf8; }
+.action-type-icon[data-action-type="wait"] { --ai-h: #f59e0b; --ai-h2: #f97316; }
+.action-type-icon[data-action-type="stop"] { --ai-h: #ef4444; --ai-h2: #f97316; }
+/* Menu glyph hues (menu kinds in action_icons.js). */
+.action-type-icon[data-action-type="workflow"] { --ai-h: #6366f1; --ai-h2: #06b6d4; }
+.action-type-icon[data-action-type="bell"] { --ai-h: #f59e0b; --ai-h2: #ef4444; }
+.action-type-icon[data-action-type="book"] { --ai-h: #0ea5e9; --ai-h2: #6366f1; }
+.action-type-icon[data-action-type="bookmark"] { --ai-h: #8b5cf6; --ai-h2: #ec4899; }
+.action-type-icon[data-action-type="variable"] { --ai-h: #14b8a6; --ai-h2: #f59e0b; }
+.action-type-icon[data-action-type="prompt"] { --ai-h: #8b5cf6; --ai-h2: #f59e0b; }
+.action-type-icon[data-action-type="history"] { --ai-h: #0ea5e9; --ai-h2: #8b5cf6; }
+.action-type-icon[data-action-type="puzzle"] { --ai-h: #22c55e; --ai-h2: #14b8a6; }
+.action-type-icon[data-action-type="heart"] { --ai-h: #ef4444; --ai-h2: #f43f5e; }
+.action-type-icon[data-action-type="chip"] { --ai-h: #06b6d4; --ai-h2: #8b5cf6; }
+.action-type-icon[data-action-type="gear"] { --ai-h: #64748b; --ai-h2: #0ea5e9; }
+.action-type-icon[data-action-type="palette"] { --ai-h: #ec4899; --ai-h2: #f59e0b; }
+.action-type-icon[data-action-type="help"] { --ai-h: #3b82f6; --ai-h2: #0ea5e9; }
+.action-type-icon[data-action-type="grid"] { --ai-h: #6366f1; --ai-h2: #a855f7; }
+.action-type-icon[data-action-type="users"] { --ai-h: #f97316; --ai-h2: #3b82f6; }
+.action-type-icon[data-action-type="logout"] { --ai-h: #ef4444; --ai-h2: #64748b; }
+.action-type-icon[data-action-type="command"] { --ai-h: #475569; --ai-h2: #6366f1; }
+.action-type-icon[data-action-type="pencil"] { --ai-h: #f97316; --ai-h2: #eab308; }
+.action-type-icon[data-action-type="pin"] { --ai-h: #ef4444; --ai-h2: #64748b; }
+.action-type-icon[data-action-type="unpin"] { --ai-h: #64748b; --ai-h2: #ef4444; }
+.action-type-icon[data-action-type="folder-move"] { --ai-h: #eab308; --ai-h2: #3b82f6; }
+.action-type-icon[data-action-type="folder-plus"] { --ai-h: #eab308; --ai-h2: #22c55e; }
+.action-type-icon[data-action-type="trash"] { --ai-h: #ef4444; --ai-h2: #f97316; }
+.action-type-icon[data-action-type="download"] { --ai-h: #10b981; --ai-h2: #0ea5e9; }
+.action-type-icon[data-action-type="paperclip"] { --ai-h: #64748b; --ai-h2: #3b82f6; }
+.action-type-icon[data-action-type="link"] { --ai-h: #3b82f6; --ai-h2: #06b6d4; }
+.action-type-icon[data-action-type="sliders"] { --ai-h: #6366f1; --ai-h2: #f59e0b; }
+.action-type-icon[data-action-type="chat-plus"] { --ai-h: #3b82f6; --ai-h2: #22c55e; }
+.action-type-icon[data-action-type="check-square"] { --ai-h: #22c55e; --ai-h2: #10b981; }
+.action-type-icon[data-action-type="compass"] { --ai-h: #0ea5e9; --ai-h2: #ef4444; }
+.action-type-icon[data-action-type="gauge"] { --ai-h: #f59e0b; --ai-h2: #ef4444; }
+.action-type-icon[data-action-type="target"] { --ai-h: #ef4444; --ai-h2: #f97316; }
+.action-type-icon[data-action-type="dependency"] { --ai-h: #6366f1; --ai-h2: #0ea5e9; }
+.action-type-icon[data-action-type="shield"] { --ai-h: #10b981; --ai-h2: #22c55e; }
+.action-type-icon[data-action-type="toolbox"] { --ai-h: #f97316; --ai-h2: #64748b; }
+.action-type-icon[data-action-type="checklist"] { --ai-h: #22c55e; --ai-h2: #3b82f6; }
+.action-type-icon[data-action-type="steer"] { --ai-h: #0ea5e9; --ai-h2: #f59e0b; }
+.action-type-icon[data-action-type="info"] { --ai-h: #3b82f6; --ai-h2: #0ea5e9; }
+.action-type-icon[data-action-type="play"] { --ai-h: #22c55e; --ai-h2: #10b981; }
+.action-type-icon[data-action-type="close"] { --ai-h: #64748b; --ai-h2: #ef4444; }
+.action-type-icon[data-action-type="bolt"] { --ai-h: #eab308; --ai-h2: #f97316; }
+.action-type-icon[data-action-type="eye"] { --ai-h: #0ea5e9; --ai-h2: #6366f1; }
+.action-type-icon[data-action-type="eye-off"] { --ai-h: #64748b; --ai-h2: #ef4444; }
+.action-type-icon[data-action-type="drive"] { --ai-h: #64748b; --ai-h2: #22c55e; }
+.action-type-icon[data-action-type="lock"] { --ai-h: #f59e0b; --ai-h2: #64748b; }
+.action-type-icon[data-action-type="badge"] { --ai-h: #eab308; --ai-h2: #3b82f6; }
+.action-type-icon[data-action-type="refresh"] { --ai-h: #10b981; --ai-h2: #0ea5e9; }
+.action-type-icon[data-action-type="undo"] { --ai-h: #f97316; --ai-h2: #64748b; }
+.action-type-icon[data-action-type="transfer"] { --ai-h: #06b6d4; --ai-h2: #3b82f6; }
+
+/* Layered glyphs: body fills, outline/accent/detail stroke. Sets only change these variables. */
+.action-type-icon .ai-body { fill: var(--ai-fill, none); stroke: none; }
+.action-type-icon .ai-outline { stroke: var(--ai-stroke, currentColor); }
+.action-type-icon :is(.ai-accent, .ai-detail) { stroke: var(--ai-stroke2, var(--ai-stroke, currentColor)); }
+
+/* Monochrome. */
+.action-type-icon[data-icon-set="hairline"] svg { stroke-width: 1.05; }
+.action-type-icon[data-icon-set="bold"] svg { stroke-width: 2.25; }
+.action-type-icon:is([data-icon-set="duotone"], [data-icon-set="animated-duotone"]) {
+  --ai-fill: color-mix(in srgb, currentColor 24%, transparent);
+}
+.action-type-icon[data-icon-set="solid"] { --ai-fill: currentColor; }
+.action-type-icon[data-icon-set="framed"] {
+  box-sizing: border-box; align-items: center; justify-content: center; padding: 2px;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 4px;
+}
+.action-type-icon[data-icon-set="framed"] svg { stroke-width: 2; }
+
+/* Color. */
+.action-type-icon:is([data-icon-set="color-line"], [data-icon-set="color-duotone"], [data-icon-set="color-solid"],
+  [data-icon-set="multicolor"], [data-icon-set="two-tone"], [data-icon-set="flat"],
+  [data-icon-set="animated-color"]) { color: var(--ai-c); }
+.action-type-icon[data-icon-set="color-duotone"] { --ai-fill: color-mix(in srgb, var(--ai-c) 24%, transparent); }
+.action-type-icon[data-icon-set="color-solid"] { --ai-fill: var(--ai-c); }
+.action-type-icon[data-icon-set="pastel"] {
+  color: color-mix(in oklab, var(--ai-h) 62%, var(--text, #1d1d1f));
+  --ai-fill: color-mix(in oklab, var(--ai-h) 30%, var(--bg, #fff));
+}
+/* The tube core leans toward the text color (white-hot on dark themes, deep on light ones). */
+.action-type-icon[data-icon-set="neon"] { color: color-mix(in oklab, var(--ai-h) 62%, var(--text, #1d1d1f)); }
+.action-type-icon[data-icon-set="neon"] svg {
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 .8px var(--ai-h)) drop-shadow(0 0 2px color-mix(in srgb, var(--ai-h) 55%, transparent));
+}
+
+/* Multicolor: a second hue for accents and details. */
+.action-type-icon:is([data-icon-set="multicolor"], [data-icon-set="animated-color"]) {
+  --ai-fill: color-mix(in srgb, var(--ai-c) 22%, transparent); --ai-stroke2: var(--ai-c2);
+}
+.action-type-icon[data-icon-set="two-tone"] { --ai-stroke2: var(--ai-c2); }
+.action-type-icon[data-icon-set="flat"] { --ai-fill: var(--ai-h); --ai-stroke: var(--ai-h); --ai-stroke2: var(--ai-c2); }
+/* Gradient paints live in the shared definitions; the color after url() is the fallback. */
+.action-type-icon[data-icon-set="sunset"] { color: #ef4444; }
+.action-type-icon[data-icon-set="aurora"] { color: #0ea5e9; }
+.action-type-icon[data-icon-set="rainbow"] { color: #22c55e; }
+.action-type-icon[data-icon-set="sunset"] svg :is(.ai-outline, .ai-accent, .ai-detail) { stroke: url(#smto-ai-sunset) currentColor; }
+.action-type-icon[data-icon-set="aurora"] svg :is(.ai-outline, .ai-accent, .ai-detail) { stroke: url(#smto-ai-aurora) currentColor; }
+.action-type-icon[data-icon-set="rainbow"] svg :is(.ai-outline, .ai-accent, .ai-detail) { stroke: url(#smto-ai-rainbow) currentColor; }
+.action-type-icon[data-icon-set="sunset"] svg .ai-body { fill: url(#smto-ai-sunset) transparent; fill-opacity: .2; }
+.action-type-icon[data-icon-set="aurora"] svg .ai-body { fill: url(#smto-ai-aurora) transparent; fill-opacity: .2; }
+.action-type-icon[data-icon-set="rainbow"] svg .ai-body { fill: url(#smto-ai-rainbow) transparent; fill-opacity: .2; }
+.action-type-icon:is([data-icon-set="sunset"], [data-icon-set="aurora"], [data-icon-set="rainbow"]) svg { stroke-width: 1.75; }
+
+/* Tiles and badges: a filled 16px chip with a smaller, heavier glyph. */
+.action-type-icon:is([data-icon-set="tiles"], [data-icon-set="circles"], [data-icon-set="soft-tiles"],
+  [data-icon-set="mono-tiles"], [data-icon-set="gradient-tiles"], [data-icon-set="glass"],
+  [data-icon-set="outline-circles"], [data-icon-set="retro"], [data-icon-set="blueprint"]) {
+  box-sizing: border-box; align-items: center; justify-content: center; padding: 2.5px; border-radius: 4px;
+}
+.action-type-icon:is([data-icon-set="tiles"], [data-icon-set="circles"], [data-icon-set="soft-tiles"],
+  [data-icon-set="mono-tiles"], [data-icon-set="gradient-tiles"], [data-icon-set="glass"],
+  [data-icon-set="outline-circles"], [data-icon-set="retro"], [data-icon-set="blueprint"]) svg { stroke-width: 2.3; }
+.action-type-icon:is([data-icon-set="tiles"], [data-icon-set="circles"]) { background: var(--ai-tile); color: #fff; }
+.action-type-icon[data-icon-set="circles"] { border-radius: 50%; padding: 3px; }
+/* Chips with a fixed glyph color keep it even where a callout tone recolors icons. */
+.action-type-icon:is([data-icon-set="tiles"], [data-icon-set="circles"], [data-icon-set="gradient-tiles"]) svg { stroke: #fff; }
+/* Gradient tiles: the kind's two hues in one diagonal sweep, like an app icon. */
+.action-type-icon[data-icon-set="gradient-tiles"] {
+  color: #fff; border-radius: 5px;
+  background: linear-gradient(135deg, color-mix(in oklab, var(--ai-h) 92%, #fff), color-mix(in oklab, var(--ai-h2) 82%, #000));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+/* Glass: a translucent tinted chip with a light top edge; it reads on any background. */
+.action-type-icon[data-icon-set="glass"] {
+  color: var(--ai-c);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ai-h) 30%, transparent), color-mix(in srgb, var(--ai-h) 12%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ai-h) 38%, transparent), inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+.action-type-icon[data-icon-set="outline-circles"] {
+  color: var(--ai-c); border-radius: 50%; padding: 3px;
+  box-shadow: inset 0 0 0 1.25px color-mix(in srgb, var(--ai-c) 70%, transparent);
+}
+.action-type-icon[data-icon-set="soft-tiles"] {
+  background: color-mix(in srgb, var(--ai-c) 17%, transparent); color: var(--ai-c);
+}
+.action-type-icon[data-icon-set="mono-tiles"] {
+  background: color-mix(in srgb, var(--text, currentColor) 9%, transparent); color: var(--text, currentColor);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text, currentColor) 18%, transparent);
+}
+.action-type-icon[data-icon-set="monogram"] {
+  box-sizing: border-box; align-items: center; justify-content: center; border-radius: 4px;
+  background: color-mix(in srgb, var(--ai-c) 15%, transparent); color: var(--ai-c);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ai-c) 42%, transparent);
+}
+.action-type-icon :is(.ai-emoji, .ai-monogram)::before { content: attr(data-glyph); }
+.action-type-icon .ai-monogram {
+  font: 700 7px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+/* Playful. */
+.action-type-icon[data-icon-set="emoji"] { align-items: center; justify-content: center; overflow: hidden; }
+.action-type-icon .ai-emoji {
+  font: 13px/16px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif;
+  font-variant-emoji: emoji;
+}
+.action-type-icon[data-icon-set="pixel"] { color: var(--ai-c); }
+.action-type-icon[data-icon-set="pixel"] svg { stroke: none; }
+.action-type-icon[data-icon-set="pixel"] .ai-px { fill: currentColor; }
+.action-type-icon[data-icon-set="pixel"] .ai-px-accent { fill: var(--ai-c2); }
+.action-type-icon[data-icon-set="retro"] {
+  background: #08140d; color: #3dff8b; box-shadow: inset 0 0 0 1px #1d4a2f;
+}
+.action-type-icon[data-icon-set="retro"] svg { stroke: #3dff8b; filter: drop-shadow(0 0 1.4px #3dff8b); }
+.action-type-icon[data-icon-set="blueprint"] {
+  color: #eaf2ff; border-radius: 3px;
+  background:
+    linear-gradient(rgba(255, 255, 255, .16) 1px, transparent 1px) 0 0 / 4px 4px,
+    linear-gradient(90deg, rgba(255, 255, 255, .16) 1px, transparent 1px) 0 0 / 4px 4px,
+    #1f57a8;
+}
+.action-type-icon[data-icon-set="blueprint"] svg { stroke: #eaf2ff; stroke-width: 1.7; }
+.action-type-icon[data-icon-set="sketch"] { color: color-mix(in srgb, var(--text, currentColor) 78%, transparent); }
+.action-type-icon[data-icon-set="sketch"] svg { stroke-width: 1.4; overflow: visible; }
+.action-type-icon[data-icon-set="sketch"] .ai-sketch-echo { opacity: .42; stroke-width: 1; }
+
+/* ---------------------------------------------------------------------------------------------
+ * Animated sets move only while their action is live: the visible status icon of a running
+ * task, a running work item or operation, or a Settings preview marked data-icon-live. Kinds name
+ * their motion per layer in custom properties; everything else holds still.
+ * ------------------------------------------------------------------------------------------- */
+.action-type-icon[data-icon-motion] svg { overflow: visible; }
+.action-type-icon[data-icon-motion] svg :is(.ai-glyph, .ai-body, .ai-outline, .ai-accent, .ai-detail) {
+  transform-box: view-box; transform-origin: var(--ai-origin, 12px 12px);
+}
+:is(:is([data-kind="running"], [data-kind="capability"], [data-kind="runtime"], [data-kind="preparing"],
+  [data-kind="resuming"], [data-kind="generating"], [data-kind="model_recovery"]) .activity-status-icon,
+  [data-running="true"] .work-item[data-running="true"] > .action-type-icon,
+  .operation[data-running="true"] .action-type-icon, .action-type-icon[data-icon-live],
+  :is(:hover, :focus-visible) > .action-type-icon[data-icon-role="menu"])[data-icon-motion] .ai-glyph {
+  animation: var(--ai-anim-glyph, none);
+}
+:is(:is([data-kind="running"], [data-kind="capability"], [data-kind="runtime"], [data-kind="preparing"],
+  [data-kind="resuming"], [data-kind="generating"], [data-kind="model_recovery"]) .activity-status-icon,
+  [data-running="true"] .work-item[data-running="true"] > .action-type-icon,
+  .operation[data-running="true"] .action-type-icon, .action-type-icon[data-icon-live],
+  :is(:hover, :focus-visible) > .action-type-icon[data-icon-role="menu"])[data-icon-motion] :is(.ai-body, .ai-outline) {
+  animation: var(--ai-anim-body, none);
+}
+:is(:is([data-kind="running"], [data-kind="capability"], [data-kind="runtime"], [data-kind="preparing"],
+  [data-kind="resuming"], [data-kind="generating"], [data-kind="model_recovery"]) .activity-status-icon,
+  [data-running="true"] .work-item[data-running="true"] > .action-type-icon,
+  .operation[data-running="true"] .action-type-icon, .action-type-icon[data-icon-live],
+  :is(:hover, :focus-visible) > .action-type-icon[data-icon-role="menu"])[data-icon-motion] .ai-accent {
+  animation: var(--ai-anim-accent, none);
+}
+:is(:is([data-kind="running"], [data-kind="capability"], [data-kind="runtime"], [data-kind="preparing"],
+  [data-kind="resuming"], [data-kind="generating"], [data-kind="model_recovery"]) .activity-status-icon,
+  [data-running="true"] .work-item[data-running="true"] > .action-type-icon,
+  .operation[data-running="true"] .action-type-icon, .action-type-icon[data-icon-live],
+  :is(:hover, :focus-visible) > .action-type-icon[data-icon-role="menu"])[data-icon-motion] .ai-detail {
+  animation: var(--ai-anim-detail, none);
+}
+/* Menu icons in animated sets move while their item is hovered or focused; kinds without their own
+   motion bob. Kind rules below override this default. */
+.action-type-icon[data-icon-role="menu"] { --ai-anim-glyph: ai-bob 1.2s ease-in-out infinite; }
+.action-type-icon[data-action-type="thinking"] { --ai-anim-detail: ai-draw 2s ease-in-out infinite; }
+.action-type-icon[data-action-type="shell"] { --ai-anim-detail: ai-blink 1.1s steps(1, end) infinite; }
+.action-type-icon:is([data-action-type="sequence"], [data-action-type="parallel"]) { --ai-anim-accent: ai-flow .9s linear infinite; }
+.action-type-icon:is([data-action-type="batch"], [data-action-type="folder"], [data-action-type="user"]) { --ai-anim-glyph: ai-bob 1.2s ease-in-out infinite; }
+.action-type-icon:is([data-action-type="file"], [data-action-type="context"], [data-action-type="clipboard"], [data-action-type="chat"]) {
+  --ai-anim-detail: ai-draw 1.6s ease-in-out infinite;
+}
+.action-type-icon[data-action-type="edit"] {
+  --ai-origin: 6px 18px; --ai-anim-body: ai-wiggle .9s ease-in-out infinite; --ai-anim-detail: ai-wiggle .9s ease-in-out infinite;
+}
+.action-type-icon[data-action-type="search"] { --ai-anim-glyph: ai-scan 1.6s ease-in-out infinite; }
+.action-type-icon[data-action-type="globe"] { --ai-anim-glyph: ai-rock 1.8s ease-in-out infinite; }
+.action-type-icon[data-action-type="database"] { --ai-anim-detail: ai-flow 1s linear infinite; }
+.action-type-icon[data-action-type="code"] { --ai-anim-accent: ai-blink 1s steps(1, end) infinite; }
+.action-type-icon[data-action-type="schedule"] { --ai-anim-detail: ai-pulse 1.4s ease-in-out infinite; }
+.action-type-icon[data-action-type="mail"] { --ai-anim-glyph: ai-fly 1.5s ease-in-out infinite; }
+.action-type-icon[data-action-type="activity"] { --ai-anim-body: ai-trace 1.5s ease-in-out infinite; }
+.action-type-icon[data-action-type="key"] { --ai-origin: 8px 8px; --ai-anim-glyph: ai-rock 1.4s ease-in-out infinite; }
+.action-type-icon[data-action-type="server"] { --ai-anim-detail: ai-blink .8s steps(1, end) infinite; }
+.action-type-icon[data-action-type="runtime"] { --ai-anim-glyph: ai-spin 3s linear infinite; }
+.action-type-icon:is([data-action-type="screen"], [data-action-type="wait"], [data-action-type="stop"]) { --ai-anim-glyph: ai-pulse 1.6s ease-in-out infinite; }
+.action-type-icon[data-action-type="chart"] { --ai-origin: 12px 16px; --ai-anim-accent: ai-grow 1.3s ease-in-out infinite; }
+/* Menu glyph motion. */
+.action-type-icon:is([data-action-type="gear"], [data-action-type="refresh"]) { --ai-anim-glyph: ai-spin 2.4s linear infinite; }
+.action-type-icon[data-action-type="bell"] { --ai-origin: 12px 4px; --ai-anim-glyph: ai-rock .9s ease-in-out infinite; }
+.action-type-icon:is([data-action-type="download"], [data-action-type="folder-move"]) {
+  --ai-anim-glyph: none; --ai-anim-accent: ai-drop 1.1s ease-in-out infinite; --ai-anim-detail: ai-nudge 1.1s ease-in-out infinite;
+}
+.action-type-icon:is([data-action-type="pencil"], [data-action-type="paperclip"], [data-action-type="link"]) {
+  --ai-origin: 6px 18px; --ai-anim-glyph: ai-wiggle .9s ease-in-out infinite;
+}
+.action-type-icon:is([data-action-type="heart"], [data-action-type="play"], [data-action-type="target"]) {
+  --ai-anim-glyph: ai-beat 1.1s ease-in-out infinite;
+}
+.action-type-icon:is([data-action-type="logout"], [data-action-type="steer"], [data-action-type="transfer"]) {
+  --ai-anim-glyph: none; --ai-anim-accent: ai-nudge 1s ease-in-out infinite;
+}
+.action-type-icon:is([data-action-type="compass"], [data-action-type="gauge"]) {
+  --ai-anim-glyph: none; --ai-anim-detail: ai-rock 1.4s ease-in-out infinite;
+}
+.action-type-icon:is([data-action-type="help"], [data-action-type="info"], [data-action-type="checklist"],
+  [data-action-type="check-square"], [data-action-type="shield"], [data-action-type="prompt"], [data-action-type="history"]) {
+  --ai-anim-glyph: none; --ai-anim-detail: ai-draw 1.6s ease-in-out infinite;
+}
+.action-type-icon:is([data-action-type="sliders"], [data-action-type="variable"]) { --ai-anim-glyph: none; --ai-anim-accent: ai-flow 1s linear infinite; }
+.action-type-icon[data-action-type="bolt"] { --ai-anim-glyph: ai-pulse .8s ease-in-out infinite; }
+@keyframes ai-drop { 50% { transform: translateY(1.8px); } }
+@keyframes ai-nudge { 50% { transform: translateX(1.6px); } }
+@keyframes ai-beat { 0%, 60%, 100% { transform: scale(1); } 30% { transform: scale(1.12); } }
+@keyframes ai-blink { 50% { opacity: 0; } }
+@keyframes ai-pulse { 50% { opacity: .4; } }
+@keyframes ai-draw { 0% { stroke-dasharray: 1; stroke-dashoffset: 1; } 60%, 100% { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes ai-trace { 0% { stroke-dasharray: 1; stroke-dashoffset: 1; } 55% { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  100% { stroke-dasharray: 1; stroke-dashoffset: -1; } }
+@keyframes ai-flow { from { stroke-dasharray: .1 .06; stroke-dashoffset: 0; } to { stroke-dasharray: .1 .06; stroke-dashoffset: -.16; } }
+@keyframes ai-bob { 50% { transform: translateY(-1.6px); } }
+@keyframes ai-scan { 25% { transform: translate(1.6px, 0); } 50% { transform: translate(1.6px, 1.6px); } 75% { transform: translate(0, 1.6px); } }
+@keyframes ai-rock { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+@keyframes ai-wiggle { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(6deg); } }
+@keyframes ai-fly { 50% { transform: translate(1.6px, -.8px) rotate(-6deg); } }
+@keyframes ai-spin { to { transform: rotate(360deg); } }
+@keyframes ai-grow { 0%, 100% { transform: scaleY(.45); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .action-type-icon[data-icon-motion] svg * { animation: none !important; }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Menu icons (ui_menu_icon_set): a leading icon for menu items, navigation destinations and
+ * sheet actions. They take the item's text color (so highlighted rows stay legible), keep the
+ * same box for every set, and disappear entirely when the reader turns menu icons off.
+ * ------------------------------------------------------------------------------------------- */
+.action-type-icon.menu-icon {
+  --menu-icon-size: 16px;
+  flex: 0 0 var(--menu-icon-size); width: var(--menu-icon-size); height: var(--menu-icon-size);
+  margin-inline-end: 0;
+}
+/* Monochrome sets take a softened item text color; color sets keep their own hues. */
+.action-type-icon.menu-icon:is(:not([data-icon-set]), [data-icon-set="hairline"], [data-icon-set="bold"],
+  [data-icon-set="duotone"], [data-icon-set="solid"], [data-icon-set="framed"], [data-icon-set="animated-line"],
+  [data-icon-set="animated-duotone"]) {
+  color: color-mix(in srgb, currentColor 74%, transparent);
+}
+.action-type-icon.menu-icon:not([data-icon-set]) svg { stroke-width: 1.6; }
+:root[data-menu-icon-set="none"] .action-type-icon.menu-icon { display: none !important; }
+/* Items highlighted with the selection color show icons in that row's text color, as native menus do. */
+:is(.menu, .chat-row-menu) > :is(a, button):is(:hover, :focus) > .menu-icon:not(:is(
+  [data-icon-set="tiles"], [data-icon-set="circles"], [data-icon-set="gradient-tiles"], [data-icon-set="retro"],
+  [data-icon-set="blueprint"], [data-icon-set="emoji"], [data-icon-set*="sunset"], [data-icon-set*="aurora"],
+  [data-icon-set*="rainbow"])) {
+  color: inherit; --ai-c: currentColor; --ai-c2: currentColor; --ai-h: currentColor;
+}
+@media (forced-colors: active) {
+  .action-type-icon.menu-icon { color: CanvasText; background: none !important; box-shadow: none !important; }
+}

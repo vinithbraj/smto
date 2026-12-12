@@ -149,6 +149,16 @@
           </div>
         </details>
         
+        <details class="faq-item" id="academic-research" data-keywords="research academic university lab science reproducibility local model">
+          <summary class="ui-disclosure-trigger">Can I use SMTO for academic research?</summary>
+          <div class="faq-answer">
+            <p>SMTO suits research groups that want to run open models on their own machines. Data can stay on hardware you control, each task keeps the commands it ran and their results, conversations can be exported as an archive, and a local model has no per-token fees. Results still depend on the model, so test it on representative tasks and check important results against the underlying data. Use on behalf of a university, hospital, lab or other institution needs a separate written license; an individual's private learning and experimentation fall under the personal-use terms. <a href="../#research">Read about research use</a> and the <a href="../legal/proprietary-license/">organizational-use terms</a>.</p>
+
+            
+            <p class="faq-permalink"><a href="#academic-research" aria-label="Link to: Can I use SMTO for academic research?">Link to this answer <span aria-hidden="true">↗</span></a></p>
+          </div>
+        </details>
+        
         <details class="faq-item" id="first-task" data-keywords="example start summarize files research">
           <summary class="ui-disclosure-trigger">What can I ask it to do, and what makes a good first task?</summary>
           <div class="faq-answer">
@@ -178,7 +188,7 @@
         <details class="faq-item" id="installation-requirements" data-keywords="requirements Python install prerequisites">
           <summary class="ui-disclosure-trigger">What do I need before installing?</summary>
           <div class="faq-answer">
-            <p>You need a suitable computer, permission to install and run the software, and access to a compatible AI model. The Server coordinates tasks; a Gateway runs machine-local tools. Prepare backups and read the bundled License and EULA before accepting them. Source installation requires Python 3.11 or newer and the project files; ready-made packages have separate instructions. Additional tools may have their own requirements. <a href="../docs/getting-started/install.md">Read the setup guide (text)</a>.</p>
+            <p>You need a suitable computer, permission to install and run the software, and access to a compatible AI model. The Server coordinates tasks; a Gateway runs machine-local tools. Prepare backups and read the bundled License and EULA before accepting them. Source installation requires Python 3.11 or newer and the project files; ready-made packages have their own step-by-step guide: <a href="../manual/#doc=install-downloads">Install from downloaded packages</a>. Additional tools may have their own requirements. <a href="../docs/getting-started/install.md">Read the setup guide (text)</a>.</p>
 
             
             <p class="faq-permalink"><a href="#installation-requirements" aria-label="Link to: What do I need before installing?">Link to this answer <span aria-hidden="true">↗</span></a></p>
@@ -188,7 +198,7 @@
         <details class="faq-item" id="operating-systems" data-keywords="platform Mac Windows Linux Apple Silicon Intel ARM">
           <summary class="ui-disclosure-trigger">Which operating systems support the Server and Gateway?</summary>
           <div class="faq-answer">
-            <p>The source setup guide covers the Server on Linux and macOS, and Gateways on Linux, macOS, and Windows. Windows Gateway instructions are specifically for running tools on that computer. For ready-made packages, check the operating system, processor architecture, and Server or Gateway component offered by the exact release. Optional tools can have narrower compatibility than the core installation. <a href="https://github.com/vinithbraj/smto/releases" target="_blank" rel="noopener noreferrer">Check downloads</a> and the <a href="../docs/getting-started/install.md">source setup guide (text)</a>.</p>
+            <p>The source setup guide covers the Server on Linux and macOS, and Gateways on Linux, macOS, and Windows. Windows Gateway instructions are specifically for running tools on that computer. For ready-made packages, check the operating system, processor architecture, and Server or Gateway component offered by the exact release. The <a href="../manual/#doc=install-downloads">guide to installing from downloaded packages</a> lists the current Linux, Debian/Ubuntu and macOS downloads and how to set each one up. The newest macOS downloads are in the 19 November 2026 release; later releases are Linux-only so far. Optional tools can have narrower compatibility than the core installation. <a href="https://github.com/vinithbraj/smto/releases" target="_blank" rel="noopener noreferrer">Check downloads</a> and the <a href="../docs/getting-started/install.md">source setup guide (text)</a>.</p>
 
             
             <p class="faq-permalink"><a href="#operating-systems" aria-label="Link to: Which operating systems support the Server and Gateway?">Link to this answer <span aria-hidden="true">↗</span></a></p>
@@ -307,10 +317,10 @@
           </div>
         </details>
         
-        <details class="faq-item" id="multiple-computers" data-keywords="remote multiple machines network servers">
+        <details class="faq-item" id="multiple-computers" data-keywords="machines multi-gateway multiple network remote routing servers">
           <summary class="ui-disclosure-trigger">Can one SMTO installation work with several computers?</summary>
           <div class="faq-answer">
-            <p>One controller can connect to several configured Gateways. Choose the target that has the files and software needed for the task. Each host needs its own Gateway setup, suitable permissions, and a reachable connection. Selecting one target does not automatically broadcast work to all computers or provide automatic failover. Remote Gateways also need their own updates. <a href="../#computers">Learn about execution targets</a>.</p>
+            <p>One controller can connect to several configured Gateways, and one task can use more than one: when you add a second Gateway, choose which computer runs each capability, and the runtime sends each call there. Each host needs its own Gateway setup, suitable permissions, and a reachable connection. Using several Gateways does not copy files between them or provide automatic failover. Remote Gateways also need their own updates. <a href="../#computers">Learn about execution targets</a>.</p>
 
             
             <p class="faq-permalink"><a href="#multiple-computers" aria-label="Link to: Can one SMTO installation work with several computers?">Link to this answer <span aria-hidden="true">↗</span></a></p>
@@ -334,6 +344,16 @@
 
             
             <p class="faq-permalink"><a href="#available-tools" aria-label="Link to: Which tools and integrations are available, and what must I configure?">Link to this answer <span aria-hidden="true">↗</span></a></p>
+          </div>
+        </details>
+        
+        <details class="faq-item" id="mcp-servers" data-keywords="mcp model context protocol connector integration use_mcp plugin">
+          <summary class="ui-disclosure-trigger">Can SMTO use MCP servers?</summary>
+          <div class="faq-answer">
+            <p>Yes. MCP Connections adds Model Context Protocol servers: hosted apps you sign in to, local servers that SMTO starts with npx, uvx or Docker, and servers already configured on a Gateway's computer. Administrators add local and Gateway-hosted servers. A task uses a connection's tools only when you add it with @use_mcp, and SMTO's permission checks still apply. A server's own service may receive the data a task sends it. <a href="../learn/agent-capabilities-and-permissions.md">Read about tools and permissions (text)</a>.</p>
+
+            
+            <p class="faq-permalink"><a href="#mcp-servers" aria-label="Link to: Can SMTO use MCP servers?">Link to this answer <span aria-hidden="true">↗</span></a></p>
           </div>
         </details>
         
@@ -366,7 +386,7 @@
         <details class="faq-item" id="action-approvals" data-keywords="approval confirmation autonomous permission prompt">
           <summary class="ui-disclosure-trigger">Does every action require my approval?</summary>
           <div class="faq-answer">
-            <p>No. Some actions can proceed under permissions already granted to the task; others require an additional decision. The behavior depends on the action and configured policy. Review the requested operation and target when an approval appears. Approval authorizes the action but does not prove it will succeed or that its result is correct. Do not assume every change will have a separate confirmation. <a href="../learn/agent-capabilities-and-permissions.md">Read about approvals (text)</a>.</p>
+            <p>No. Some actions can proceed under permissions already granted to the task; others require an additional decision. The behavior depends on the action and configured policy. Review the requested operation and target when an approval appears. Approval authorizes the action but does not prove it will succeed or that its result is correct. Do not assume every change will have a separate confirmation. Under Settings → Security, commands that could stop a machine, permanently delete data or interrupt a service can be set to ask first or be blocked, tier by tier; choosing Run blindly for a tier turns those checks off. <a href="../learn/agent-capabilities-and-permissions.md">Read about approvals (text)</a>.</p>
 
             
             <p class="faq-permalink"><a href="#action-approvals" aria-label="Link to: Does every action require my approval?">Link to this answer <span aria-hidden="true">↗</span></a></p>

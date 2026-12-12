@@ -53,8 +53,22 @@
     window.SMTOThinkingAnimations?.setPreference(settings.ui_thinking_animation);
     root.dataset.activityUpdateAnimation = settings.ui_activity_update_animation || "roll";
     window.SMTOActivityUpdates?.setPreference(settings.ui_activity_update_animation);
+    root.dataset.notificationAnimation = settings.ui_notification_animation || "roll";
+    window.SMTONotificationMotion?.setPreference(settings.ui_notification_animation);
     root.dataset.numberAnimation = settings.ui_number_animation || "roll";
     window.SMTONumberOdometer?.setPreference(settings.ui_number_animation);
+    // stream_fade.js and stream_text_animations.css read this when new text arrives.
+    root.dataset.streamTextAnimation = settings.ui_stream_text_animation || "soft-focus";
+    // latest_prose.js and latest_prose_animations.css read this as narration arrives.
+    root.dataset.latestProseAnimation = settings.ui_latest_prose_animation || "terminal";
+    root.dataset.completionCelebration = settings.ui_completion_celebration || "none";
+    window.SMTOCelebrations?.setPreference(settings.ui_completion_celebration);
+    // action_icons.js reads this at load and redraws mounted status icons on change.
+    root.dataset.actionIconSet = settings.ui_action_icon_set || "line";
+    window.SMTOActionIcons?.setPreference(settings.ui_action_icon_set);
+    // Menu icons follow the status set ("match"), any set, or are hidden ("none").
+    root.dataset.menuIconSet = settings.ui_menu_icon_set || "match";
+    window.SMTOActionIcons?.setMenuPreference(settings.ui_menu_icon_set);
     clearTimeout(autoThemeTimer);
     if (root.dataset.themeMode === "auto_day_night" && !themeOverride()) {
       autoThemeTimer = setTimeout(() => applyAgentAppearance(), autoThemeNextChangeDelayMs());
@@ -82,7 +96,7 @@
    */
   document.addEventListener("DOMContentLoaded", () => {
     const page = window.__BRANDING_UI__?.page;
-    if (!["Scheduler", "Notifications", "Directory", "Parameter Store", "Memory Editor", "Console", "Themes", "Appearance", "Knowledge", "Prompt Editor", "User Skills", "Python Skills", "Skills", "Runtime"].includes(page)) return;
+    if (!["Scheduler", "Notifications", "Directory", "Parameter Store", "Memory Editor", "Console", "Themes", "Appearance", "Knowledge", "Prompt Editor", "Prompt Recall", "User Skills", "Python Skills", "MCP Connections", "Skills", "Runtime"].includes(page)) return;
     let version = 0;
     window.SMTOUiUpdates?.subscribe(["settings.changed"], async () => {
       const request = ++version;

@@ -272,6 +272,11 @@ SCENES = [
     ("schedules", "Scheduled tasks"),
     ("manual", "The product manual"),
     ("phone", "Phone-width start screen, answer and navigation drawer"),
+    ("split", "The disk-space task in split view: prose, thinking and execution panes"),
+    ("research", "A research data summary: descriptive statistics from a CSV file"),
+    ("safeguards", "Settings: unsafe-action safeguard tiers"),
+    ("mcp", "MCP Connections: connected apps and the connection catalog"),
+    ("routing", "Two Gateways in one task: choose where each capability runs"),
 ]
 
 if __name__ != "__main__" and os.environ.get(ENV):
@@ -1392,6 +1397,264 @@ Attendees: Priya, Sam, Lee, Morgan
                     final_response=answer,
                     created_at=stamp,
                 )
+
+    def test_split(tmp_path, browser):
+        from tests.e2e.conversation_view_controls import close_view_controls, open_view_controls
+
+        owner, _, _ = disk_runtime(tmp_path)
+        with _live_agent_ui_ctx(
+            tmp_path, owner, configure_app=seed_history, use_installation_defaults=True
+        ) as base:
+            with Shot(browser) as shot:
+                page = shot.page
+                shot.open(base + "/agent-ui")
+                run_disk_task(page)
+                open_view_controls(page)
+                page.get_by_role("switch", name="Split view", exact=True).set_checked(True)
+                close_view_controls(page)
+                expect(page.get_by_role("region", name="Execution", exact=True)).to_contain_text(
+                    "du -sh", timeout=15000
+                )
+                page.wait_for_timeout(1500)
+                both_themes(
+                    shot,
+                    "split",
+                    35,
+                    scene="split",
+                    title="Split view",
+                    caption=(
+                        "The same task in split view. The answer stays on the left; the model's "
+                        "steps and the commands that ran, with their output, sit in their own "
+                        "resizable panes on the right."
+                    ),
+                    alt=(
+                        "SMTO in split view. A Prose pane shows the disk-space answer with a table "
+                        "of the largest items; a Thinking pane lists two steps, df -h / and "
+                        "du -sh ./* | sort -rh | head -n 8; an Execution pane shows the du command "
+                        "with its output."
+                    ),
+                )
+
+    RESEARCH_PROMPT = (
+        "Summarise reaction times by condition in stroop-pilot.csv: n, mean and SD, "
+        "correct trials only"
+    )
+    CSV_HEAD = (
+        "participant,condition,trial,rt_ms,correct\n"
+        "P01,congruent,1,612,1\n"
+        "P01,incongruent,2,701,1\n"
+        "P01,neutral,3,644,1\n"
+        "P01,incongruent,4,0,0\n"
+        "1441 stroop-pilot.csv\n"
+    )
+    RESEARCH_CODE = (
+        "python3 -c \"import pandas as pd; d = pd.read_csv('stroop-pilot.csv'); "
+        "d = d[d.correct == 1]; "
+        "print(d.groupby('condition').rt_ms.agg(['count', 'mean', 'std']).round(1))\""
+    )
+    RESEARCH_TABLE = (
+        "             count   mean    std\n"
+        "condition                       \n"
+        "congruent      462  611.4   88.2\n"
+        "incongruent    451  689.7  104.6\n"
+        "neutral        466  642.9   92.1\n"
+    )
+    RESEARCH_ANSWER = (
+        "`stroop-pilot.csv` has **1,440 trials**; **1,379** are correct and included below.\n\n"
+        "| Condition | n | Mean RT (ms) | SD (ms) |\n|---|---:|---:|---:|\n"
+        "| Congruent | 462 | 611.4 | 88.2 |\n"
+        "| Neutral | 466 | 642.9 | 92.1 |\n"
+        "| Incongruent | 451 | 689.7 | 104.6 |\n\n"
+        "Incongruent trials were **78.3 ms slower** than congruent trials on average. These are "
+        "descriptive statistics only: I haven't run a significance test or changed any files."
+    )
+
+    def research_runtime(tmp_path):
+        from tests.test_native_conversation import runtime, scripted_finish
+
+        return runtime(
+            tmp_path,
+            [
+                say(
+                    "Looking at the columns and size of the data file first.",
+                    "shell__command",
+                    {"command": "head -n 5 stroop-pilot.csv && wc -l stroop-pilot.csv"},
+                    "call_head",
+                ),
+                say(
+                    "Computing count, mean and SD per condition for correct trials with pandas.",
+                    "shell__command",
+                    {"command": RESEARCH_CODE},
+                    "call_stats",
+                ),
+                scripted_finish(RESEARCH_ANSWER),
+            ],
+            outputs=[ok(CSV_HEAD), ok(RESEARCH_TABLE)],
+        )
+
+    def test_research(tmp_path, browser):
+        owner, _, _ = research_runtime(tmp_path)
+        with _live_agent_ui_ctx(
+            tmp_path, owner, configure_app=seed_history, use_installation_defaults=True
+        ) as base:
+            with Shot(browser) as shot:
+                page = shot.page
+                shot.open(base + "/agent-ui")
+                new_chat(page)
+                submit_prompt(page, RESEARCH_PROMPT)
+                # Running Python is not a read-only command, so it asks first.
+                card = page.locator(".approval-card")
+                expect(card).to_be_visible(timeout=30000)
+                card.get_by_role("button", name="Approve once", exact=True).click()
+                expect(page.locator(".assistant-answer").last).to_contain_text(
+                    "descriptive statistics only", timeout=30000
+                )
+                page.wait_for_timeout(1500)
+                place(page.locator("article.turn").last, 122)
+                both_themes(
+                    shot,
+                    "research",
+                    56,
+                    scene="research",
+                    title="Analyse your own data",
+                    caption=(
+                        "A research request on a sample data file. The model checks the file, "
+                        "runs the analysis with Python on the selected computer after approval "
+                        "and reports the numbers that came back, with the limits of what it did."
+                    ),
+                    alt=(
+                        f"SMTO conversation with the request '{RESEARCH_PROMPT}'. Progress notes "
+                        "say the model looked at the file and computed statistics with pandas; "
+                        "the answer has a table of n, mean and SD of reaction time for the "
+                        "congruent, neutral and incongruent conditions and notes that "
+                        "incongruent trials were 78.3 ms slower."
+                    ),
+                )
+
+    def test_safeguards(tmp_path, browser):
+        from tests.e2e.settings_navigation import select_settings_section
+
+        owner, _, _ = disk_runtime(tmp_path)
+        with _live_agent_ui_ctx(tmp_path, owner, use_installation_defaults=True) as base:
+            with Shot(browser) as shot:
+                page = shot.page
+                shot.open(base + "/settings", ready="#settings-section-nav a")
+                section = select_settings_section(page, "security")
+                critical = section.locator('details[data-disclosure="unsafe-tier-critical"]')
+                open_details(critical)
+                critical.locator("label", has_text="Block").first.click()
+                page.wait_for_timeout(800)
+                critical.locator(":scope > summary").click()
+                expect(critical).not_to_have_attribute("open", "")
+                card = section.locator('details[data-disclosure="unsafe-tier-destructive"]')
+                open_details(card)
+                page.wait_for_timeout(1000)
+                place(section, 96)
+                both_themes(
+                    shot,
+                    "safeguards",
+                    84,
+                    scene="safeguards",
+                    title="Safeguards for risky commands",
+                    caption=(
+                        "Settings → Security. Commands that could stop a machine, permanently "
+                        "delete data or interrupt a service fall into three tiers; each tier can "
+                        "run, ask for approval or be blocked, and Gateways enforce the same choice."
+                    ),
+                    alt=(
+                        "SMTO Settings, Security section. An 'Unsafe actions' control set to Ask, "
+                        "followed by the tiers Critical (set to Block), Destructive and "
+                        "Disruptive; the Destructive tier is open and shows its explanation and "
+                        "policy choices."
+                    ),
+                )
+
+    def test_mcp(tmp_path, browser):
+        owner, _, _ = disk_runtime(tmp_path)
+        with _live_agent_ui_ctx(tmp_path, owner, use_installation_defaults=True) as base:
+            with Shot(browser) as shot:
+                page = shot.page
+                shot.open(base + "/mcp", ready="main")
+                expect(page.get_by_text("Add a Connection").first).to_be_visible(timeout=20000)
+                page.wait_for_timeout(1500)
+                both_themes(
+                    shot,
+                    "mcp",
+                    86,
+                    scene="mcp",
+                    title="MCP connections",
+                    caption=(
+                        "MCP Connections lists Model Context Protocol servers for apps such as "
+                        "Notion, Linear, Slack and GitHub, plus local servers for documents. "
+                        "A task uses a connection only when you add it with @use_mcp."
+                    ),
+                    alt=(
+                        "SMTO MCP Connections page: a 'Your Connections' list and an 'Add a "
+                        "Connection' catalog with cards for Slack, Notion, Linear, Atlassian and "
+                        "Asana under Workspace apps, and Excel, Word and MarkItDown under Home "
+                        "and desktop."
+                    ),
+                )
+
+    def add_gpu_gateway(app):
+        """A second paired Gateway with a neutral name, on the same refusing port."""
+        seed_history(app)
+        gateways = app.state.agent_gateway_store
+        record = gateways.create(
+            label="gpu-server", scheme="http", host="127.0.0.1", port=DEAD_PORT, node="gpu-server"
+        )
+        gateways.record_tls_peer(record, {"spki_sha256": "b" * 64, "not_after": "future"})
+        gateways._record_health(gateways.get(record.gateway_id), status="connected")
+
+    def test_routing(tmp_path, browser):
+        owner, _, _ = disk_runtime(tmp_path)
+        with _live_agent_ui_ctx(
+            tmp_path, owner, configure_app=add_gpu_gateway, use_installation_defaults=True
+        ) as base:
+            with Shot(browser) as shot:
+                page = shot.page
+                shot.open(base + "/agent-ui")
+                dialog = page.get_by_role("dialog", name="Choose where each capability runs")
+                # The theme button sits behind the modal table, so each theme starts a new chat
+                # and adds gpu-server with an @gateway mention, which opens the table.
+                for offset, theme in enumerate(("light", "dark")):
+                    set_theme(page, theme)
+                    new_chat(page)
+                    chip_remove = page.get_by_role(
+                        "button", name=re.compile("^Remove gpu-server")
+                    ).filter(visible=True)
+                    if chip_remove.count():
+                        chip_remove.first.click()
+                    field = page.locator("#prompt-input")
+                    field.fill("@gateway gpu")
+                    expect(page.locator("#mention-palette")).to_be_visible()
+                    field.press("Enter")
+                    expect(dialog).to_be_visible(timeout=20000)
+                    dialog.get_by_role("radiogroup", name="Where Python runs").locator(
+                        "input"
+                    ).nth(1).check()
+                    page.wait_for_timeout(1000)
+                    shot.capture(
+                        f"routing-{theme}",
+                        order=88 + offset,
+                        theme=theme,
+                        scene="routing",
+                        title="Several computers in one task",
+                        caption=(
+                            "Adding a second Gateway to a task opens a table of capabilities. "
+                            "Here Python moves to gpu-server while everything else stays on the "
+                            "default; the runtime routes each call to its computer."
+                        ),
+                        alt=(
+                            "SMTO dialog 'Choose where each capability runs' with columns for "
+                            "two Gateways, localhost (the default) and gpu-server, plus All. "
+                            "Shell and Email / SMTP run on localhost; Python is set to run on "
+                            "gpu-server."
+                        ),
+                    )
+                    dialog.get_by_role("button", name="Cancel").click()
+                    expect(dialog).to_be_hidden()
+                set_theme(page, "light")
 
     @contextlib.contextmanager
     def _live_agent_ui_ctx(tmp_path, owner, **kwargs):

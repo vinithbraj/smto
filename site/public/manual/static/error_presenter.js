@@ -196,16 +196,26 @@
 
   /** Clipboard failure exposes selectable text; it never creates another error card. */
   function copyControl(parent, detail) {
-    const button = element("button", "Copy error details", "of-error-copy"); button.type = "button";
+    const button = element("button", "", "of-error-copy"); button.type = "button";
+    button.setAttribute("aria-label", "Copy error details"); button.title = "Copy error details";
+    const ns = "http://www.w3.org/2000/svg";
+    const icon = document.createElementNS(ns, "svg");
+    for (const [key, value] of Object.entries({viewBox: "0 0 24 24", width: "16", height: "16",
+      fill: "none", stroke: "currentColor", "stroke-width": "2", "aria-hidden": "true"})) {
+      icon.setAttribute(key, value);
+    }
+    const outlines = document.createElementNS(ns, "path");
+    outlines.setAttribute("d", "M10 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3");
+    icon.append(outlines); button.append(icon);
+    const copied = window.SMTOCopyFeedback?.bind(button);
     const feedback = element("span", "", "of-error-copy-status"); feedback.setAttribute("role", "status");
     let fallback;
     button.onclick = async () => {
-        const busyFeedback = window.SMTOBusy?.action("Copying error details…", button);
-        try {
+      const busyFeedback = window.SMTOBusy?.action("Copying error details…", button);
       const text = supportText(detail);
       try {
         await navigator.clipboard.writeText(text);
-        feedback.textContent = "Error details copied.";
+        copied?.(); feedback.textContent = "Error details copied.";
         fallback?.remove(); fallback = null;
       } catch (_) {
         feedback.textContent = "Automatic copying is unavailable. Select and copy the text below.";
@@ -215,10 +225,8 @@
           fallback.setAttribute("aria-label", "Error details to copy"); parent.append(fallback);
         }
         fallback.value = text; fallback.focus(); fallback.select();
-      }
-
-        } finally { busyFeedback?.finish(); }
-      };
+      } finally { busyFeedback?.finish(); }
+    };
     parent.append(button, feedback);
   }
 

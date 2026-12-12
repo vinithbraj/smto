@@ -76,6 +76,30 @@ The output identifies local-only listeners and explains how to enable connection
 from another computer. Outbound Gateways show their server destination and node
 instead, since they do not open an inbound listener.
 
+To register a gateway from its own computer, run the following command with your
+server’s HTTPS address and sign in with a server administrator account.
+
+```bash
+./src/gateway_agent/startup.sh --bind-to-server https://server.example.com:8011
+```
+
+Use the same flags with the packaged gateway executable or the macOS launcher.
+The Windows source launcher accepts `-BindToServer`. The gateway computer must
+trust the server’s HTTPS certificate. For unattended enrollment, supply
+`--portal-username` and `--portal-password-file` using a private password file.
+The server assigns a random GUID nickname. Change it in **Settings > Gateways**
+or run the following command on the gateway computer using the same OS account
+and instance.
+
+```bash
+./src/gateway_agent/startup.sh --rename-gateway "Build workstation"
+```
+
+Subsequent launches read the saved binding and reconnect automatically. Gateways
+added from server Settings keep their direct HTTPS listener and report changes
+to its IP. If the server is offline during an address change, the gateway keeps
+retrying and reports its current IP when the server returns.
+
 Each server start prints **Server connection details**, including browser URLs
 with the active HTTP or HTTPS scheme and port. For wildcard listeners, the output
 lists local interface addresses as well as a URL for the same computer. These
@@ -113,7 +137,7 @@ runs tools; they are not instructions for installing the main SMTO program on Wi
 ### Set up portal sign-in
 
 The Server installer asks you to create a local owner account and preserves an
-existing valid account. Follow [Portal owner sign-in](https://vinithbraj.github.io/smto/manual/#doc=install-startup&heading=account-sign-in-and-user-administration) below
+existing valid account. Follow [Account sign-in and user administration](https://vinithbraj.github.io/smto/manual/#doc=install-startup&heading=account-sign-in-and-user-administration) below
 for private password-file input, local setup/reset commands and password changes.
 Gateway-only installation uses its separate pairing workflow.
 
@@ -192,7 +216,10 @@ final save fails, the screen explains the failure and offers **Retry restart** w
 keeping the workspace locked.
 
 `/shutdown` stops the server and every enabled Gateway; `/shutdownserver` stops only the
-server and leaves Gateways running. Both are administrator commands. The same progress
+server and leaves Gateways running. Both are administrator commands. Likewise,
+`/restartserver` restarts only the server. The Agent header's **Restart server** and
+**Shut down server** buttons run `/restartserver` and `/shutdownserver` after a
+confirmation. The same progress
 screen shows the final save, then **Server stopped** once the save is confirmed and the
 server, manual and troubleshooting console have exited. Nothing restarts on its own: start
 SMTO again on the host (installed services stay stopped until started). The open page

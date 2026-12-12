@@ -14,18 +14,19 @@ header[data-product-surface] {
 [data-product-surface] .product-navigation-brand > strong { font-size: .875rem; }
 [data-product-surface] .product-navigation-brand h1 { overflow-wrap:normal; word-break:normal; min-width:min-content; margin: 0; font-size: calc(15px * var(--ui-font-scale, 1)); font-weight: 650; letter-spacing: -.012em; line-height: 1.4; }
 [data-product-surface] .product-navigation-controls { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; margin-inline-start: auto; }
-[data-product-surface] .product-navigation-controls > button {
+/* The sidebar trigger leads the header (product_navigation.js moves it there) and shares the controls' button style. */
+[data-product-surface] :is(.product-navigation-controls > button, [data-product-menu-trigger]) {
   display: inline-flex; align-items: center; justify-content: center; flex: 0 0 36px;
   width: 36px; height: 36px; min-width: 36px; min-height: 36px; margin: 0; padding: 8px;
   border: 1px solid transparent; border-radius: 8px;
   color: var(--text-secondary, inherit); background: transparent; font: inherit; cursor: pointer;
   transition: background-color 120ms ease, color 120ms ease;
 }
-[data-product-surface] .product-navigation-controls > button:hover { color: var(--text, inherit); background: var(--surface-hover, ButtonFace); }
+[data-product-surface] :is(.product-navigation-controls > button, [data-product-menu-trigger]):hover { color: var(--text, inherit); background: var(--surface-hover, ButtonFace); }
 [data-product-surface] .product-navigation-controls > button[aria-pressed="true"],
-[data-product-surface] .product-navigation-controls > button[aria-expanded="true"] { color: var(--text, inherit); background: var(--surface-strong, ButtonFace); }
+[data-product-surface] :is(.product-navigation-controls > button, [data-product-menu-trigger])[aria-expanded="true"] { color: var(--text, inherit); background: var(--surface-strong, ButtonFace); }
 [data-product-surface] .day-night-switch span { display: none; }
-[data-product-surface] .product-navigation-controls svg {
+[data-product-surface] :is(.product-navigation-controls, [data-product-menu-trigger]) svg {
   width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6;
   stroke-linecap: round; stroke-linejoin: round;
 }
@@ -174,6 +175,19 @@ body[data-product-context-moved=runtime] .runtime-layout { grid-template-rows:mi
   font:400 calc(14px * var(--ui-font-scale,1))/1.35 var(--ui-font, inherit); text-align:start; text-decoration:none;
   white-space:normal; overflow-wrap:anywhere; transition:background-color 120ms ease;
 }
+/* A leading menu icon (shared icon pack) takes its own column; a trailing note stays at the end. The
+   gap lives on the icon, so rows with menu icons turned off keep their original indent. */
+:root .product-navigation-items > :is(a,button,span):has(> .menu-icon),
+:root .product-sidebar-context :is(nav .navigation-group-items > a, nav > a):has(> .menu-icon) {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:0;
+}
+:root .product-navigation-items > :is(a,button,span) > .menu-icon,
+:root .product-sidebar-context :is(nav .navigation-group-items > a, nav > a) > .menu-icon { margin-inline-end:10px; }
+:root .product-navigation-items > :is(a,button,span):has(> .menu-icon) > small { margin-inline-start:8px; }
+/* The current destination's monochrome icon takes the accent color; colored sets keep their hues. */
+:root :is(.product-navigation-items > [aria-current], .product-sidebar-context :is(nav .navigation-group-items > a, nav > a):is([aria-current], .active))
+  > .menu-icon:is(:not([data-icon-set]), [data-icon-set="hairline"], [data-icon-set="bold"], [data-icon-set="duotone"],
+  [data-icon-set="solid"], [data-icon-set="framed"], [data-icon-set="animated-line"], [data-icon-set="animated-duotone"]) { color:var(--accent, currentColor); }
 :root .product-navigation-items > :is(a,button):hover,
 :root .product-sidebar-context :is(nav .navigation-group-items > a, nav > a):hover { background:var(--surface-hover, ButtonFace); cursor:pointer; }
 :root .product-navigation-items > [aria-current],

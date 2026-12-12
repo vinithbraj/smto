@@ -1,6 +1,6 @@
 ## Which installation includes inference?
 
-Linux source installations include inference management automatically:
+Linux and macOS source installations include inference management automatically:
 
 ```bash
 ./install.sh --launch
@@ -29,8 +29,9 @@ These are options for the compiled builder, not the installer or startup command
 The feature is immutable in a compiled artifact. An external-only binary has no
 inference management UI, API, tools, workers or state; a runtime setting cannot add
 them. Existing external endpoint and controller prompt-caching settings remain
-available. Gateway builds are unchanged. Non-Linux controllers and packages from
-the older builders use external endpoints.
+available. Gateway builds are unchanged. Compiled macOS servers always include
+inference management; see [macOS and Apple Silicon](https://vinithbraj.github.io/smto/manual/#doc=inference&heading=macos-and-apple-silicon).
+Packages from the older builders use external endpoints.
 
 
 ## Find the controls
@@ -48,7 +49,7 @@ example `/inference#models` or `/inference#runtimes`.
 | Environments & Builds | Register and inspect existing environments/binaries, install managed vLLM, build llama.cpp and remove runtimes. |
 | Models | Configure roots, scan files, inspect metadata/context, and select or download Hugging Face repository revisions and files. |
 | Caching | Inspect engine cache configuration/evidence and edit controller prompt-caching settings. |
-| Jobs & Logs | Follow installations, builds, downloads and diagnostics; cancel, retry where supported, and export logs. |
+| Jobs & Logs | Track installations, builds, downloads, conversions and diagnostics. View logs, cancel or retry supported jobs, and clear finished entries. |
 | Instances | Find instances across both backends, open details, configure, validate, start and stop. |
 
 The sidebar groups setup before operation, with **Instances** last. Storage &
@@ -222,6 +223,20 @@ options** exposes the runtime's minimum context and GPU memory margin when suppo
 The fitting margin is separate from headroom used for planning estimates. Save the
 profile, then explicitly start or restart to apply changes. Context capacity and KV
 estimates remain unknown until the runtime provides evidence of the chosen size.
+
+For speculative decoding, open the llama.cpp instance’s **Configuration → Basics**,
+turn on **DFLASH**, and select a **DFLASH model** trained for the primary model.
+The dropdown lists complete local DFlash GGUFs on the serving host. To add one,
+place its GGUF in a configured model directory and scan the model library.
+Save, then start or restart the instance. Native context auto-fit includes the
+drafter in the llama.cpp launch. With automatic splitting enabled, llama.cpp
+also chooses layer offload and split proportions across the selected GPUs.
+Manual placement keeps your explicit split. Managed Tensor auto-fit loads the drafter in each trial.
+Some llama.cpp builds skip measuring a drafter that shares target embeddings. If
+startup then reports a CUDA allocation failure, automatic placement increases the
+affected GPU's fit margin by the failed allocation size and retries. The instance
+log shows each adjustment.
+Turning DFLASH off clears the selection for the next launch.
 
 Model downloads open **Jobs & Logs**, where each download shows a live progress bar,
 percentage, downloaded/total size, current file and completed file count. Progress
