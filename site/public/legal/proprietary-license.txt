@@ -1,6 +1,6 @@
-SMTO PERSONAL USE LICENSE
-Personal-Use Source and Object-Code Grant and Open-Source Rights Preservation
-Document version: 2026-10-18.3
+SMTO PERSONAL AND ACADEMIC USE LICENSE
+Personal- and Academic-Use Source and Object-Code Grant and Open-Source Rights Preservation
+Document version: 2026-12-12.1
 Licensor: SMTO authors
 
 Copyright (c) 2026 SMTO authors.
@@ -30,18 +30,37 @@ Subject to the SMTO End User License Agreement supplied with the applicable
 proprietary distribution and any separate written agreement with the rights
 holder, the recipient is granted a limited, nonexclusive, nontransferable
 license to install and run the supplied source-code or object-code application for
-personal, noncommercial use only and to keep reasonable backup copies.
+personal, noncommercial use and for academic use, and to keep reasonable backup
+copies. Academic use is subject to the attribution condition below.
 
 Personal use means use by an individual solely for private hobbies,
 experimentation, and personal learning, and not for the benefit of an employer,
-client, business, or other organization. Employment, consulting, paid work,
-commercial evaluation, internal business operations, and use for a nonprofit,
-educational institution, or government organization require a separate written
-license from the rights holder before that use begins. No free commercial
-trial or organizational-use permission is granted by this notice.
+client, business, or other organization.
 
-Free for personal, noncommercial use only. Commercial and organizational use
-requires a separate license. Visit https://smtorch.com for details.
+Academic use means use by students, faculty, researchers, and staff of an
+accredited university, college, academic research institute, or academic
+medical center, for teaching, learning, or noncommercial research, including on
+computers owned by that institution. Academic use excludes research performed
+for a commercial sponsor that receives rights in the results, consulting or
+other paid work for third parties, patient care, and the institution's
+administrative or business operations.
+
+Attribution. Academic use is conditioned on attribution. Any paper, thesis,
+presentation, poster, dataset, or other published work that SMTO was used to
+produce must acknowledge SMTO, for example: "This work used SMTO (Small Model
+Task Orchestration), SMTO authors, https://github.com/vinithbraj/smto."
+Placement in the methods, acknowledgments, or references is sufficient.
+
+Other uses, including employment, consulting, paid or client work, commercial
+evaluation, internal business operations, and use for or on behalf of a
+business, a nonprofit or government organization, or an educational institution
+outside academic use, require a separate written license from the rights holder
+before that use begins. No free commercial trial or other organizational-use
+permission is granted by this notice.
+
+Free for personal, noncommercial use and for academic use with attribution.
+Commercial and other organizational use requires a separate license.
+Visit https://smtorch.com for details.
 Accepting this notice or the EULA does not itself grant commercial rights.
 A separate written license controls its expressly covered subject matter.
 
@@ -114,5 +133,5 @@ accepted End User License Agreement may impose contractual conditions for
 eligible Proprietary Material but cannot reduce rights independently granted
 by third-party or earlier open-source licenses, or nonwaivable law.
 
-Document provenance: this is version 2026-10-18.3. Revisions to legally
+Document provenance: this is version 2026-12-12.1. Revisions to legally
 operative terms require a new version and new document hash.

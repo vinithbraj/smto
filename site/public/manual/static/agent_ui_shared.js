@@ -41,6 +41,8 @@
   function applyAgentAppearance(settings = appearanceSettings) {
     appearanceSettings = settings;
     window.SMTOBranding?.apply(settings);
+    // welcome_prompt.js: new-chat heading text and typed example prompts.
+    window.SMTOWelcomePrompt?.apply(settings);
     const root = document.documentElement;
     root.dataset.theme = canonicalAgentAppearance(settings);
     root.dataset.themePreference = normalizeThemeName(settings.ui_theme);

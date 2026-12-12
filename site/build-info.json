@@ -22,7 +22,7 @@
   ],
   "redirect_pages": 26,
   "files_written": 4553,
-  "bytes_written": 44996608,
+  "bytes_written": 45011502,
   "gallery": {
     "desktop": 17,
     "phone": 3,
@@ -31,7 +31,7 @@
   "manual": {
     "docs": 2150,
     "files": 4347,
-    "bytes": 38357287,
+    "bytes": 38363959,
     "kinds": {
       "manual": 35,
       "architecture": 87,
@@ -40,17 +40,17 @@
       "legacy": 40
     },
     "bytes_by_area": {
-      "documents": 26496779,
-      "related": 860519,
-      "catalog": 4091403,
-      "search_index": 2717670,
-      "static": 3824500,
+      "documents": 26502739,
+      "related": 860494,
+      "catalog": 4091784,
+      "search_index": 2717904,
+      "static": 3824622,
       "error_catalog": 334709
     },
     "links": {
       "external": 106,
       "heading": 14,
-      "manual": 5014,
+      "manual": 5016,
       "markdown": 822,
       "unlinked": 1239
     },
@@ -61,10 +61,10 @@
       "static/page-inline-1.js",
       "static/page-inline-2.js"
     ],
-    "revision": "e922ac8698010a31",
-    "fingerprint": "624a0f1cdfd56b32",
+    "revision": "9af06df50ca4d502",
+    "fingerprint": "9bf1dad9a49225ec",
     "notes": [],
-    "seconds": 72.8,
+    "seconds": 74.3,
     "out_dir": "~/Desktop/smto_release/site/public/manual"
   },
   "skipped_routes": [],

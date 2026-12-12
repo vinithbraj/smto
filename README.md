@@ -102,7 +102,11 @@ Try asking:
 - “Read the PDFs in papers/ and put each study's sample size, population and primary outcome into a spreadsheet.”
 - “Submit preprocess.sbatch with Slurm, watch the job and tell me when it finishes or fails.”
 
-> **Licensing:** the license covers personal, noncommercial use. Using SMTO for a university, hospital, lab or other institution is organizational use and needs a separate written license; see the [License](https://vinithbraj.github.io/smto/license/). Personal learning and experimentation fall under the personal-use terms.
+> **Free for academic use, with attribution.** Students, faculty, researchers and staff of an accredited university, college, academic research institute or academic medical center may use SMTO for teaching, learning and noncommercial research, including on the institution's computers. Published work that SMTO helped produce (a paper, thesis, poster, dataset…) must acknowledge it, for example:
+>
+> *This work used SMTO (Small Model Task Orchestration), SMTO authors, https://github.com/vinithbraj/smto.*
+>
+> Research for a commercial sponsor that receives rights in the results, paid work for third parties, patient care and institutional administration need a separate license. See the [academic-use terms](https://vinithbraj.github.io/smto/license/#academic-use) and the full [License](https://vinithbraj.github.io/smto/legal/proprietary-license/). These terms are License version 2026-12-12.1; releases built before 12 December 2026 include the earlier personal-use-only terms (2026-10-18.3).
 
 ---
 
@@ -449,7 +453,7 @@ See [`site/README.md`](site/README.md) for how to rebuild and publish it.
 
 ## 📄 License & third-party notices
 
-The license terms are on the website: [License](https://vinithbraj.github.io/smto/license/), [EULA](https://vinithbraj.github.io/smto/legal/eula/) and [third-party notices](https://vinithbraj.github.io/smto/legal/third-party/). Each release's `*-build-details.tar.gz` contains, per component, the `LICENSES/` folder (including CPython and Apache-2.0 texts and the EULA versions), the notices, and a software bill of materials in CycloneDX, CSV and JSON.
+SMTO is **free for personal, noncommercial use and for academic use with attribution** (License version 2026-12-12.1). Commercial and other organizational use requires a separate license. The license terms are on the website: [License](https://vinithbraj.github.io/smto/license/), [EULA](https://vinithbraj.github.io/smto/legal/eula/) and [third-party notices](https://vinithbraj.github.io/smto/legal/third-party/). Each release's `*-build-details.tar.gz` contains, per component, the `LICENSES/` folder (including CPython and Apache-2.0 texts and the EULA versions), the notices, and a software bill of materials in CycloneDX, CSV and JSON.
 
 ---
 

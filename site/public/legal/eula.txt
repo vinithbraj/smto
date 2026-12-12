@@ -1,6 +1,6 @@
 # SMTO End User License Agreement & Automation Risk Acknowledgment
 
-**Document version:** 2026-10-18.3
+**Document version:** 2026-12-12.1
 **Licensor:** SMTO authors
 **Effective for a recipient:** when this version is offered with an eligible proprietary SMTO distribution and affirmatively accepted; the document date alone is not retroactive consent.
 
@@ -18,11 +18,15 @@ Depending on the capabilities, resources, and permissions configured, SMTO can i
 
 ## 3. License to eligible proprietary software
 
-Subject to the SMTO Personal Use License version **2026-10-18.3** included with the distribution, you may install and run the supplied source-code or object-code application for personal, noncommercial use only and retain reasonable backup copies.
+Subject to the SMTO Personal and Academic Use License version **2026-12-12.1** included with the distribution, you may install and run the supplied source-code or object-code application for personal, noncommercial use and for academic use, and retain reasonable backup copies. Academic use is subject to the attribution condition in that License.
 
-**Free for personal, noncommercial use only. Commercial and organizational use requires a separate license. Visit https://smtorch.com for details.**
+**Free for personal, noncommercial use and for academic use with attribution. Commercial and other organizational use requires a separate license. Visit https://smtorch.com for details.**
 
-Personal use means an individual's private hobbies, experimentation, and personal learning. It excludes employment, consulting, paid or client work, commercial evaluation, internal business operations, and use for or on behalf of businesses, nonprofits, educational institutions, or government organizations. Those uses require a separate written license from the rights holder before they begin, even if the software is downloaded without charge or used on a personally owned computer. There is no automatic commercial evaluation allowance. Acceptance of this EULA does not itself grant commercial-use rights. You receive a limited, nonexclusive, nontransferable license to **eligible Proprietary Material** identified in the accompanying release license-scope record. You do not acquire ownership of that Proprietary Material.
+Personal use means an individual's private hobbies, experimentation, and personal learning.
+
+Academic use means use by students, faculty, researchers, and staff of an accredited university, college, academic research institute, or academic medical center, for teaching, learning, or noncommercial research, including on computers owned by that institution. It excludes research performed for a commercial sponsor that receives rights in the results, consulting or other paid work for third parties, patient care, and the institution's administrative or business operations. Academic use is conditioned on attribution: any paper, thesis, presentation, poster, dataset, or other published work that SMTO was used to produce must acknowledge SMTO, for example: "This work used SMTO (Small Model Task Orchestration), SMTO authors, https://github.com/vinithbraj/smto." Placement in the methods, acknowledgments, or references is sufficient.
+
+Other uses, including employment, consulting, paid or client work, commercial evaluation, internal business operations, and use for or on behalf of businesses, nonprofit or government organizations, or educational institutions outside academic use, require a separate written license from the rights holder before they begin, even if the software is downloaded without charge or used on a personally owned computer. There is no automatic commercial evaluation allowance. Acceptance of this EULA does not itself grant commercial-use rights. You receive a limited, nonexclusive, nontransferable license to **eligible Proprietary Material** identified in the accompanying release license-scope record. You do not acquire ownership of that Proprietary Material.
 
 Unless the rights holder separately authorizes it in writing or a law or different applicable license permits it, this agreement grants no permission to redistribute, sublicense, publish, sell, or create derivative works of Proprietary Material. These restrictions do not apply to earlier Apache-licensed material or separately licensed third-party components except as their own terms permit.
 
@@ -102,7 +106,7 @@ By affirmatively accepting in the installer or selecting **“I Agree”** in th
 - model responses and automated results may be wrong or incomplete, and incorrect or inappropriate model responses can lead to unintended or harmful actions;
 - you are responsible for maintaining appropriate backups, configuring permissions appropriately, protecting credentials, and independently reviewing important results before relying on them;
 - you understand and accept the risks of using an automation agent described in this agreement, subject to applicable law and without waiving rights that cannot lawfully be waived;
-- free use is limited to personal, noncommercial activities and other use requires a separate license; and
+- free use is limited to personal, noncommercial activities and academic use with attribution, and other use requires a separate license; and
 - you agree to the applicable terms for the proprietary distribution identified with this agreement.
 
 ---
